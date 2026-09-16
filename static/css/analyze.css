@@ -1,0 +1,342 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f8fa;
+    color: #15171a;
+    line-height: 1.5;
+}
+
+
+.navbar {
+    height: 72px;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #e2e5e9;
+
+    background: rgba(247, 248, 250, 0.94);
+    backdrop-filter: blur(12px);
+}
+
+
+.logo {
+    color: #15171a;
+    text-decoration: none;
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+
+.logo span {
+    font-weight: 400;
+}
+
+
+.back-link {
+    color: #666c74;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+
+.analysis-container {
+    max-width: 900px;
+    margin: auto;
+
+    padding: 70px 24px 100px;
+}
+
+
+/* HEADER */
+
+.analysis-header {
+    max-width: 700px;
+}
+
+
+.eyebrow {
+    margin-bottom: 14px;
+
+    color: #777d85;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.analysis-header h1 {
+    font-size: clamp(40px, 6vw, 62px);
+
+    line-height: 1;
+    letter-spacing: -2.5px;
+}
+
+
+.analysis-header > p:last-child {
+    margin-top: 20px;
+
+    color: #666c74;
+
+    font-size: 16px;
+}
+
+
+/* SECTIONS */
+
+.problem-section,
+.analysis-section {
+    margin-top: 65px;
+}
+
+
+.section-label {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+}
+
+
+.section-label > span {
+    color: #999fa6;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+.section-label h2 {
+    font-size: 27px;
+    letter-spacing: -0.7px;
+}
+
+
+.section-label p {
+    margin-top: 5px;
+
+    color: #777d85;
+
+    font-size: 14px;
+}
+
+
+/* ORIGINAL PROBLEM */
+
+.original-problem {
+    padding: 25px;
+
+    background: white;
+
+    border: 1px solid #e0e3e7;
+    border-radius: 14px;
+}
+
+
+.original-problem p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* ANALYSIS GRID */
+
+.analysis-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+}
+
+
+.info-card,
+.wide-card {
+    padding: 22px;
+
+    background: white;
+
+    border: 1px solid #e0e3e7;
+    border-radius: 14px;
+}
+
+
+.info-card {
+    min-height: 120px;
+}
+
+
+.card-label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #8b9096;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+
+.info-card h3 {
+    font-size: 21px;
+}
+
+
+.wide-card {
+    grid-column: span 2;
+}
+
+
+.wide-card p {
+    color: #555b63;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+.wide-card ul {
+    padding-left: 20px;
+
+    color: #555b63;
+}
+
+
+.wide-card li {
+    margin-bottom: 7px;
+}
+
+
+/* TAGS */
+
+.tag-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+.tag-list span {
+    padding: 7px 11px;
+
+    border-radius: 7px;
+
+    background: #eef0f2;
+
+    color: #555b63;
+
+    font-size: 13px;
+}
+
+
+/* OPPORTUNITY */
+
+.opportunity-section {
+    margin-top: 65px;
+
+    padding: 35px;
+
+    border-radius: 16px;
+
+    background: #17191c;
+
+    color: white;
+}
+
+
+.opportunity-content {
+    max-width: 680px;
+}
+
+
+.opportunity-section .eyebrow {
+    color: #aeb2b7;
+}
+
+
+.opportunity-section h2 {
+    font-size: clamp(28px, 4vw, 42px);
+
+    line-height: 1.1;
+
+    letter-spacing: -1.2px;
+}
+
+
+.opportunity-section p:not(.eyebrow) {
+    margin-top: 15px;
+
+    color: #c2c5c9;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+.primary-btn {
+    display: inline-block;
+
+    margin-top: 25px;
+
+    padding: 13px 20px;
+
+    border-radius: 9px;
+
+    background: white;
+
+    color: #17191c;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .analysis-container {
+        padding: 45px 16px 80px;
+    }
+
+
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .wide-card {
+        grid-column: span 1;
+    }
+
+
+    .opportunity-section {
+        padding: 27px;
+    }
+
+}

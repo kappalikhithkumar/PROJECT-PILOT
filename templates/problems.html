@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PROJECT PILOT — Problem Journal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/problems.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            PROJECT <span>PILOT</span>
+        </a>
+
+        <a href="/" class="back-link">
+            ← Home
+        </a>
+
+    </header>
+
+
+    <main class="problems-container">
+
+
+        <!-- PAGE HEADER -->
+
+        <section class="page-header">
+
+            <p class="eyebrow">
+                PROBLEM DISCOVERY
+            </p>
+
+            <h1>
+                Start with a problem.
+            </h1>
+
+            <p>
+                Notice something frustrating, inefficient, or difficult
+                in everyday life? Write it down before you forget it.
+            </p>
+
+        </section>
+
+
+
+        <!-- LOG PROBLEM -->
+
+        <section class="log-section">
+
+            <div class="section-label">
+                <span>01</span>
+                <h2>Log a problem</h2>
+            </div>
+
+
+            <div class="problem-input-card">
+
+                <textarea
+                    id="problem-input"
+                    placeholder="Describe a problem you've noticed..."
+                    maxlength="500"
+                ></textarea>
+
+
+                <div class="input-footer">
+
+                    <span id="character-count">
+                        0 / 500
+                    </span>
+
+                    <button
+                        type="button"
+                        id="log-button"
+                        class="primary-btn"
+                    >
+                        Log Problem →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SAVED PROBLEMS -->
+
+        <section class="journal-section">
+
+            <div class="section-header">
+
+                <div class="section-label">
+                    <span>02</span>
+
+                    <div>
+                        <h2>Your problem journal</h2>
+                        <p>
+                            Select problems you want PROJECT PILOT to analyze.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="selection-count">
+                    <strong id="selected-count">0</strong>
+                    selected
+                </div>
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div id="empty-state" class="empty-state">
+
+                <div class="empty-icon">
+                    +
+                </div>
+
+                <h3>
+                    Your journal is empty.
+                </h3>
+
+                <p>
+                    Start by logging a problem you've noticed.
+                </p>
+
+            </div>
+
+
+            <!-- PROBLEM LIST -->
+
+            <div id="problem-list" class="problem-list">
+                <!-- JavaScript will add problem cards here -->
+            </div>
+
+
+            <!-- ANALYZE AREA -->
+
+            <div
+                id="analyze-area"
+                class="analyze-area hidden"
+            >
+
+                <div>
+                    <strong>
+                        Ready to analyze?
+                    </strong>
+
+                    <p>
+                        Select the problems you want AI to evaluate.
+                    </p>
+                </div>
+
+
+                <button
+                    type="button"
+                    id="analyze-button"
+                    class="primary-btn"
+                >
+                    Analyze Selected →
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/problems.js') }}"></script>
+
+</body>
+
+</html>

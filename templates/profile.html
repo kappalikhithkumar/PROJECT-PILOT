@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PROJECT PILOT — Create Profile</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">
+            PROJECT <span>PILOT</span>
+        </a>
+
+        <a href="/" class="back-link">← Home</a>
+    </header>
+
+
+    <main class="profile-container">
+
+        <section class="profile-header">
+            <p class="eyebrow">PROJECT MATCHING</p>
+
+            <h1>Create your profile.</h1>
+
+            <p>
+                Tell PROJECT PILOT about your skills, team and project preferences.
+                We'll use this information to find suitable projects.
+            </p>
+        </section>
+
+
+        <!-- Progress -->
+
+        <div class="progress-area">
+
+            <div class="progress-top">
+                <span id="step-label">Step 1 of 5</span>
+                <span id="progress-percent">20%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+
+        </div>
+
+
+        <form id="profile-form">
+
+            <!-- STEP 1 -->
+
+            <section class="step active" data-step="1">
+
+                <div class="step-heading">
+                    <span>01</span>
+
+                    <div>
+                        <h2>Your skills</h2>
+                        <p>Select all the technologies you are comfortable with.</p>
+                    </div>
+                </div>
+
+
+                <div class="skill-group">
+
+                    <h3>Programming</h3>
+
+                    <div class="option-grid">
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="Python">
+                            <span>Python</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="Java">
+                            <span>Java</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="C/C++">
+                            <span>C / C++</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="JavaScript">
+                            <span>JavaScript</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-group">
+
+                    <h3>Web & Database</h3>
+
+                    <div class="option-grid">
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="Flask">
+                            <span>Flask</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="HTML/CSS">
+                            <span>HTML / CSS</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="SQLite">
+                            <span>SQLite</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="MySQL">
+                            <span>MySQL</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-group">
+
+                    <h3>AI / ML</h3>
+
+                    <div class="option-grid">
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="Machine Learning">
+                            <span>Machine Learning</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="React">
+                            <span>React</span>
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="skills" value="IoT">
+                            <span>IoT</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- STEP 2 -->
+
+            <section class="step" data-step="2">
+
+                <div class="step-heading">
+                    <span>02</span>
+
+                    <div>
+                        <h2>Team size</h2>
+                        <p>How many members are currently in your project team?</p>
+                    </div>
+                </div>
+
+
+                <div class="large-options">
+
+                    <label class="large-option">
+                        <input type="radio" name="team_size" value="1">
+                        <span>1</span>
+                        <small>Individual</small>
+                    </label>
+
+                    <label class="large-option">
+                        <input type="radio" name="team_size" value="2">
+                        <span>2</span>
+                        <small>Members</small>
+                    </label>
+
+                    <label class="large-option">
+                        <input type="radio" name="team_size" value="3">
+                        <span>3</span>
+                        <small>Members</small>
+                    </label>
+
+                    <label class="large-option">
+                        <input type="radio" name="team_size" value="4">
+                        <span>4</span>
+                        <small>Members</small>
+                    </label>
+
+                    <label class="large-option">
+                        <input type="radio" name="team_size" value="5+">
+                        <span>5+</span>
+                        <small>Members</small>
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- STEP 3 -->
+
+            <section class="step" data-step="3">
+
+                <div class="step-heading">
+                    <span>03</span>
+
+                    <div>
+                        <h2>Available time</h2>
+                        <p>How much time can you spend developing the project?</p>
+                    </div>
+                </div>
+
+
+                <div class="large-options">
+
+                    <label class="large-option">
+                        <input type="radio" name="duration" value="1">
+                        <span>1</span>
+                        <small>Week</small>
+                    </label>
+
+                    <label class="large-option">
+                        <input type="radio" name="duration" value="2">
+                        <span>2</span>
+                        <small>Weeks</small>
+                    </label>
+
+                    <label class="large-option">
+                        <input type="radio" name="duration" value="4">
+                        <span>4</span>
+                        <small>Weeks</small>
+                    </label>
+
+                    <label class="large-option">
+                        <input type="radio" name="duration" value="8">
+                        <span>8</span>
+                        <small>Weeks</small>
+                    </label>
+
+                    <label class="large-option">
+                        <input type="radio" name="duration" value="12">
+                        <span>12+</span>
+                        <small>Weeks</small>
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- STEP 4 -->
+
+            <section class="step" data-step="4">
+
+                <div class="step-heading">
+                    <span>04</span>
+
+                    <div>
+                        <h2>Preferred domain</h2>
+                        <p>Which area interests you most?</p>
+                    </div>
+                </div>
+
+
+                <div class="option-grid domain-grid">
+
+                    <label class="option">
+                        <input type="radio" name="domain" value="Computer Science / Software">
+                        <span>Computer Science / Software</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="domain" value="Artificial Intelligence">
+                        <span>Artificial Intelligence</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="domain" value="Education">
+                        <span>Education</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="domain" value="Healthcare">
+                        <span>Healthcare</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="domain" value="Finance">
+                        <span>Finance</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="domain" value="Agriculture">
+                        <span>Agriculture</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="domain" value="Environment">
+                        <span>Environment</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="domain" value="Business">
+                        <span>Business</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="domain" value="Cybersecurity">
+                        <span>Cybersecurity</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="domain" value="IoT">
+                        <span>IoT</span>
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- STEP 5 -->
+
+            <section class="step" data-step="5">
+
+                <div class="step-heading">
+                    <span>05</span>
+
+                    <div>
+                        <h2>Difficulty preference</h2>
+                        <p>What level of project would you prefer?</p>
+                    </div>
+                </div>
+
+
+                <div class="large-options difficulty-options">
+
+                    <label class="large-option">
+                        <input type="radio" name="difficulty" value="Easy">
+                        <span>Easy</span>
+                        <small>Simple implementation</small>
+                    </label>
+
+                    <label class="large-option">
+                        <input type="radio" name="difficulty" value="Medium">
+                        <span>Medium</span>
+                        <small>Balanced challenge</small>
+                    </label>
+
+                    <label class="large-option">
+                        <input type="radio" name="difficulty" value="Hard">
+                        <span>Hard</span>
+                        <small>Advanced challenge</small>
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- Navigation -->
+
+            <div class="form-navigation">
+
+                <button type="button" id="back-btn" class="secondary-btn">
+                    ← Back
+                </button>
+
+                <button type="button" id="next-btn" class="primary-btn">
+                    Continue →
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+
+</body>
+</html>
