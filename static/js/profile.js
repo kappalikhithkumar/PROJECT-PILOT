@@ -12,6 +12,10 @@ const stepLabel = document.getElementById("step-label");
 const progressPercent = document.getElementById("progress-percent");
 
 
+/* ============================= */
+/* SHOW STEP */
+/* ============================= */
+
 function showStep(stepNumber) {
 
     steps.forEach(step => {
@@ -27,34 +31,54 @@ function showStep(stepNumber) {
 
     progressFill.style.width = `${percentage}%`;
 
-    stepLabel.textContent = `Step ${stepNumber} of ${totalSteps}`;
+    stepLabel.textContent =
+        `Step ${stepNumber} of ${totalSteps}`;
 
-    progressPercent.textContent = `${percentage}%`;
+    progressPercent.textContent =
+        `${percentage}%`;
 
+
+    /* BACK BUTTON */
 
     if (stepNumber === 1) {
+
         backButton.style.visibility = "hidden";
+
     } else {
+
         backButton.style.visibility = "visible";
+
     }
 
+
+    /* NEXT BUTTON */
 
     if (stepNumber === totalSteps) {
-        nextButton.textContent = "Save Profile →";
+
+        nextButton.textContent = "Find Projects →";
+
     } else {
+
         nextButton.textContent = "Continue →";
+
     }
+
 }
 
+
+/* ============================= */
+/* VALIDATE CURRENT STEP */
+/* ============================= */
 
 function validateStep() {
 
     const currentSection =
-        document.querySelector(`[data-step="${currentStep}"]`);
+        document.querySelector(
+            `[data-step="${currentStep}"]`
+        );
 
-    const inputs =
-        currentSection.querySelectorAll("input");
 
+    /* STEP 1 — SKILLS */
 
     if (currentStep === 1) {
 
@@ -63,12 +87,19 @@ function validateStep() {
                 'input[name="skills"]:checked'
             );
 
+
         if (selectedSkills.length === 0) {
+
             alert("Please select at least one skill.");
+
             return false;
+
         }
+
     }
 
+
+    /* STEPS 2–5 */
 
     if (currentStep > 1) {
 
@@ -77,21 +108,33 @@ function validateStep() {
                 "input:checked"
             );
 
+
         if (!checked) {
+
             alert("Please select an option before continuing.");
+
             return false;
+
         }
+
     }
 
 
     return true;
+
 }
 
+
+/* ============================= */
+/* NEXT / FIND PROJECTS */
+/* ============================= */
 
 nextButton.addEventListener("click", () => {
 
     if (!validateStep()) {
+
         return;
+
     }
 
 
@@ -103,12 +146,16 @@ nextButton.addEventListener("click", () => {
 
     } else {
 
-        saveProfile();
+        submitProfile();
 
     }
 
 });
 
+
+/* ============================= */
+/* BACK */
+/* ============================= */
 
 backButton.addEventListener("click", () => {
 
@@ -123,7 +170,11 @@ backButton.addEventListener("click", () => {
 });
 
 
-function saveProfile() {
+/* ============================= */
+/* SUBMIT PROFILE */
+/* ============================= */
+
+async function submitProfile() {
 
     const selectedSkills =
         [...document.querySelectorAll(
@@ -155,13 +206,15 @@ function saveProfile() {
         ).value;
 
 
-    const profile = {
+    /* PROFILE DATA */
+
+    const profileData = {
 
         skills: selectedSkills,
 
-        teamSize: teamSize,
+        team_size: teamSize,
 
-        durationWeeks: duration,
+        duration: duration,
 
         domain: domain,
 
@@ -170,8 +223,57 @@ function saveProfile() {
     };
 
 
-    console.log("Profile:", profile);
+    console.log("Sending profile data:", profileData);
 
-    alert("Profile collected successfully!");
+
+    /* SEND DATA TO FLASK */
+
+    try {
+
+        const response = await fetch("/profile", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(profileData)
+
+        });
+
+
+        const result = await response.json();
+
+
+        console.log("Flask response:", result);
+
+
+        if (response.ok) {
+
+            alert("Profile submitted successfully!");
+
+        } else {
+
+            alert("Something went wrong while submitting your profile.");
+
+        }
+
+    } catch (error) {
+
+        console.error("Error sending profile:", error);
+
+        alert(
+            "Could not connect to the server. Make sure Flask is running."
+        );
+
+    }
 
 }
+
+
+/* ============================= */
+/* INITIAL STATE */
+/* ============================= */
+
+showStep(currentStep);

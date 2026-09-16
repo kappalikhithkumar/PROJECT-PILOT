@@ -22,6 +22,5 @@ def analyze():
 def oppurtunity():
     return render_template("opportunity.html")
 
-
 if __name__ == "__main__":
     app.run(debug=True)
