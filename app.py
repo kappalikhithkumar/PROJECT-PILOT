@@ -16,11 +16,7 @@ def profile():
     domain = info["domain"]
     difficulty = info["difficulty"]
 
-    print("Skills:", skills)
-    print("Team Size:", team_size)
-    print("Duration:", duration)
-    print("Domain:", domain)
-    print("Difficulty:", difficulty)
+    save_profile(skills, team_size, duration, domain, difficulty)
 
     return {"message": "Profile received"}
 
@@ -44,20 +40,6 @@ def analyze():
 def oppurtunity():
     return render_template("opportunity.html")
 
-@app.route("/profile", methods = ["POST"])
-def collect_profile():
-    profile_data = request.json
 
-    skills = profile_data["skills"]
-    team_size = profile_data["team_size"]
-    duration = profile_data["duration"]
-    domain = profile_data["domain"]
-    difficulty = profile_data["difficulty"]
-
-    save_profile(skills, team_size, duration, domain, difficulty)
-
-    return jsonify({
-        "message" : "data collected"
-    })
 if __name__ == "__main__":
     app.run(debug=True)
