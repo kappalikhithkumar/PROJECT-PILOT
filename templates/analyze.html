@@ -67,10 +67,13 @@
 
             <div class="original-problem">
 
-                <p>
-                    Students have to wait a long time in the college
-                    canteen during lunch hours.
-                </p>
+                <div id="selected-problem"> 
+                    {% for problem in problems %}
+                    <p>
+                        {{ problem.text }}
+                    </p>
+                    {% endfor %}
+                </div>
 
             </div>
 
