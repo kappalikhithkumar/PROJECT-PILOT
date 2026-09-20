@@ -2,14 +2,19 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>PROJECT PILOT — Problem Journal</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/problems.css') }}">
+
 </head>
+
 
 <body>
 
@@ -57,8 +62,13 @@
         <section class="log-section">
 
             <div class="section-label">
+
                 <span>01</span>
-                <h2>Log a problem</h2>
+
+                <h2>
+                    Log a problem
+                </h2>
+
             </div>
 
 
@@ -76,6 +86,7 @@
                     <span id="character-count">
                         0 / 500
                     </span>
+
 
                     <button
                         type="button"
@@ -100,36 +111,52 @@
             <div class="section-header">
 
                 <div class="section-label">
+
                     <span>02</span>
 
                     <div>
-                        <h2>Your problem journal</h2>
+
+                        <h2>
+                            Your problem journal
+                        </h2>
+
                         <p>
                             Select problems you want PROJECT PILOT to analyze.
                         </p>
+
                     </div>
+
                 </div>
 
 
                 <div class="selection-count">
-                    <strong id="selected-count">0</strong>
+
+                    <strong id="selected-count">
+                        0
+                    </strong>
+
                     selected
+
                 </div>
 
             </div>
 
 
+
             <!-- EMPTY STATE -->
 
-            <div id="empty-state" class="empty-state">
+            <div id="empty-state"
+                 class="empty-state">
 
                 <div class="empty-icon">
                     +
                 </div>
 
+
                 <h3>
                     Your journal is empty.
                 </h3>
+
 
                 <p>
                     Start by logging a problem you've noticed.
@@ -138,11 +165,35 @@
             </div>
 
 
+
             <!-- PROBLEM LIST -->
 
-            <div id="problem-list" class="problem-list">
+            <div id="problem-list"
+                 class="problem-list">
+
                 <!-- JavaScript will add problem cards here -->
+
             </div>
+
+
+
+            <!-- SELECTED PROBLEMS -->
+
+            <div class="selected-section">
+
+                <h3>
+                    Selected Problems
+                </h3>
+
+
+                <div id="selected">
+
+                    <!-- JavaScript will add selected problems here -->
+
+                </div>
+
+            </div>
+
 
 
             <!-- ANALYZE AREA -->
@@ -153,13 +204,16 @@
             >
 
                 <div>
+
                     <strong>
                         Ready to analyze?
                     </strong>
 
+
                     <p>
                         Select the problems you want AI to evaluate.
                     </p>
+
                 </div>
 
 
@@ -173,10 +227,13 @@
 
             </div>
 
+
         </section>
 
     </main>
 
+
+    <!-- JAVASCRIPT -->
 
     <script src="{{ url_for('static', filename='js/problems.js') }}"></script>
 
