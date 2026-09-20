@@ -11,13 +11,15 @@ const selectedCount = document.getElementById("selected-count");
 const analyzeArea = document.getElementById("analyze-area");
 const analyzeButton = document.getElementById("analyze-button");
 
+const select = document.getElementById("selected");
+
 
 let problems = [];
 
-let nextId = 1;
 
-
-/* CHARACTER COUNT */
+/* =========================
+   CHARACTER COUNT
+========================= */
 
 problemInput.addEventListener("input", () => {
 
@@ -28,9 +30,11 @@ problemInput.addEventListener("input", () => {
 });
 
 
-/* LOG PROBLEM */
+/* =========================
+   LOG PROBLEM
+========================= */
 
-logButton.addEventListener("click", () => {
+logButton.addEventListener("click", async () => {
 
     const text = problemInput.value.trim();
 
@@ -44,35 +48,106 @@ logButton.addEventListener("click", () => {
     }
 
 
-    const problem = {
+    try {
 
-        id: nextId,
+        const response = await fetch("/api/problems", {
 
-        text: text,
+            method: "POST",
 
-        selected: false,
+            headers: {
+                "Content-Type": "application/json"
+            },
 
-        date: new Date().toLocaleDateString()
+            body: JSON.stringify({
+                problem: text
+            })
 
-    };
-
-
-    problems.push(problem);
-
-    nextId++;
-
-
-    problemInput.value = "";
-
-    characterCount.textContent = "0 / 500";
+        });
 
 
-    renderProblems();
+        const data = await response.json();
+
+
+        if (!response.ok) {
+
+            alert(data.error || "Failed to save problem.");
+
+            return;
+
+        }
+
+
+        const problem = {
+
+            id: data.id,
+            text: data.text,
+            selected: false,
+            date: data.date
+
+        };
+
+
+        problems.push(problem);
+
+
+        problemInput.value = "";
+
+        characterCount.textContent = "0 / 500";
+
+
+        renderProblems();
+
+
+    } catch (error) {
+
+        console.error("Error:", error);
+
+        alert("Could not connect to the server.");
+
+    }
 
 });
 
 
-/* DISPLAY PROBLEMS */
+/* =========================
+   LOAD PROBLEMS FROM DATABASE
+========================= */
+
+async function loadProblems() {
+
+    try {
+
+        const response = await fetch("/api/problems");
+
+        const data = await response.json();
+
+
+        if (!response.ok) {
+
+            console.error("Failed to load problems.");
+
+            return;
+
+        }
+
+
+        problems = data;
+
+        renderProblems();
+
+
+    } catch (error) {
+
+        console.error("Error loading problems:", error);
+
+    }
+
+}
+
+
+/* =========================
+   DISPLAY PROBLEMS
+========================= */
 
 function renderProblems() {
 
@@ -84,6 +159,8 @@ function renderProblems() {
         emptyState.style.display = "block";
 
         analyzeArea.classList.add("hidden");
+
+        select.innerHTML = "";
 
         updateSelectedCount();
 
@@ -103,7 +180,9 @@ function renderProblems() {
 
 
         if (problem.selected) {
+
             card.classList.add("selected");
+
         }
 
 
@@ -143,6 +222,29 @@ function renderProblems() {
     });
 
 
+    /* =========================
+       DISPLAY SELECTED PROBLEMS
+    ========================= */
+
+    const selectedProblems =
+        problems.filter(problem => problem.selected);
+
+
+    select.innerHTML = "";
+
+
+    selectedProblems.forEach(problem => {
+
+        const selectedProblem =
+            document.createElement("div");
+
+        selectedProblem.textContent = problem.text;
+
+        select.appendChild(selectedProblem);
+
+    });
+
+
     addCheckboxListeners();
 
     addDeleteListeners();
@@ -152,7 +254,9 @@ function renderProblems() {
 }
 
 
-/* CHECKBOXES */
+/* =========================
+   CHECKBOXES
+========================= */
 
 function addCheckboxListeners() {
 
@@ -172,7 +276,11 @@ function addCheckboxListeners() {
                 problems.find(item => item.id === id);
 
 
-            problem.selected = checkbox.checked;
+            if (problem) {
+
+                problem.selected = checkbox.checked;
+
+            }
 
 
             renderProblems();
@@ -184,7 +292,9 @@ function addCheckboxListeners() {
 }
 
 
-/* DELETE */
+/* =========================
+   DELETE
+========================= */
 
 function addDeleteListeners() {
 
@@ -215,7 +325,9 @@ function addDeleteListeners() {
 }
 
 
-/* SELECTED COUNT */
+/* =========================
+   SELECTED COUNT
+========================= */
 
 function updateSelectedCount() {
 
@@ -241,7 +353,9 @@ function updateSelectedCount() {
 }
 
 
-/* ANALYZE */
+/* =========================
+   ANALYZE
+========================= */
 
 analyzeButton.addEventListener("click", () => {
 
@@ -250,22 +364,30 @@ analyzeButton.addEventListener("click", () => {
             problem => problem.selected
         );
 
+
     if (selectedProblems.length === 0) {
+
         alert("Please select at least one problem.");
+
         return;
+
     }
+
 
     console.log(
         "Problems selected for AI analysis:",
         selectedProblems
     );
 
+
     window.location.href = "/analyze";
 
 });
 
 
-/* SECURITY */
+/* =========================
+   SECURITY
+========================= */
 
 function escapeHTML(text) {
 
@@ -278,6 +400,8 @@ function escapeHTML(text) {
 }
 
 
-/* INITIAL RENDER */
+/* =========================
+   INITIAL LOAD
+========================= */
 
-renderProblems();
+loadProblems();
