@@ -13,7 +13,6 @@ const analyzeButton = document.getElementById("analyze-button");
 
 const select = document.getElementById("selected");
 
-
 let problems = [];
 
 
@@ -291,7 +290,6 @@ function addCheckboxListeners() {
 
 }
 
-
 /* =========================
    DELETE
 ========================= */
@@ -357,12 +355,11 @@ function updateSelectedCount() {
    ANALYZE
 ========================= */
 
-analyzeButton.addEventListener("click", () => {
+analyzeButton.addEventListener("click", async () => {
 
     const selectedProblems =
-        problems.filter(
-            problem => problem.selected
-        );
+        problems.filter(problem => problem.selected);
+
 
 
     if (selectedProblems.length === 0) {
@@ -374,16 +371,47 @@ analyzeButton.addEventListener("click", () => {
     }
 
 
-    console.log(
-        "Problems selected for AI analysis:",
-        selectedProblems
-    );
+    try {
+
+        const response = await fetch("/api/analyze", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                problems: selectedProblems
+            })
+
+        });
 
 
-    window.location.href = "/analyze";
+        const data = await response.json();
+
+
+        if (!response.ok) {
+
+            alert(data.error || "Failed to send problems.");
+
+            return;
+
+        }
+
+
+        window.location.href = "/analyze";
+
+
+    } catch (error) {
+
+        console.error("Error:", error);
+
+        alert("Could not connect to the server.");
+
+    }
 
 });
-
 
 /* =========================
    SECURITY

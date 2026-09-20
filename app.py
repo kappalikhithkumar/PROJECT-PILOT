@@ -178,10 +178,30 @@ def get_problems():
 # ANALYZE
 # =========================
 
+
+
+selected_problems = []
+@app.route("/api/analyze",methods = ["POST"])
+def selected_problems_show():
+    global selected_problems
+    data = request.get_json()
+    selected_problems = data["problems"]
+    print(selected_problems)
+    return {"message": "Problems received"}
+
+
+
 @app.route("/analyze")
 def analyze():
 
-    return render_template("analyze.html")
+    return render_template("analyze.html",problems=selected_problems)
+
+
+# =========================
+# OPPORTUNITY
+# =========================
+
+
 
 
 # =========================
