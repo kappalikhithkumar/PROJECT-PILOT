@@ -32,7 +32,7 @@ def init_db():
 # PROFILE
 # =========================
 
-@app.route("/profile", methods=["POST", "GET"])
+@app.route("/profile", methods=["POST","GET"])
 def profile():
 
     if request.method == "GET":
@@ -179,22 +179,41 @@ def get_problems():
 # =========================
 
 
-
-selected_problems = []
-@app.route("/api/analyze",methods = ["POST"])
+@app.route("/api/analyze", methods=["POST"])
 def selected_problems_show():
-    global selected_problems
-    data = request.get_json()
-    selected_problems = data["problems"]
-    print(selected_problems)
-    return {"message": "Problems received"}
+
+    connection = sqlite3.connect("project_pilot.db")
+
+    cursor = connection.cursor()
+
+
+
+    ids = []
+
+    print("🔥 ANALYZE FUNCTION EXECUTED")
+
+    data = request.get_json()["problems"]
+
+    for dict in data:
+        ids.append(dict['id'])
+
+
+    cursor.execute("SELECT problem FROM problems WHERE id = 1" )
+
+    problems = cursor.fetchall()
+
+    print(problems)
+
+    return {
+        "message": "Problems received"
+    }
 
 
 
 @app.route("/analyze")
 def analyze():
 
-    return render_template("analyze.html",problems=selected_problems)
+    return render_template("analyze.html")
 
 
 # =========================

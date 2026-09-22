@@ -357,6 +357,8 @@ function updateSelectedCount() {
 
 analyzeButton.addEventListener("click", async () => {
 
+    
+
     const selectedProblems =
         problems.filter(problem => problem.selected);
 
