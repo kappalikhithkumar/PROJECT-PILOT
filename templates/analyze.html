@@ -1,272 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#dbe4ff">
     <title>PROJECT PILOT — AI Analysis</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/analyze.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analyze.css') }}">
 </head>
-
 <body>
-
-    <!-- NAVBAR -->
-
     <header class="navbar">
-
-        <a href="/" class="logo">
-            PROJECT <span>PILOT</span>
+        <a href="{{ url_for('home') }}" class="logo" aria-label="Project Pilot home">
+            <span class="logo-mark" aria-hidden="true">🚀</span>
+            <span class="logo-project">PROJECT</span>
+            <span class="logo-pilot">PILOT</span>
         </a>
-
-        <a href="/problems" class="back-link">
-            ← Problem Journal
-        </a>
-
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="active" href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('home') }}#about">About</a>
+            <a href="{{ url_for('home') }}#how-it-works">How it Works</a>
+            <a href="{{ url_for('home') }}#resources">Resources</a>
+        </nav>
+        <div class="navbar-actions">
+            <a class="journal-link" href="{{ url_for('problems') }}">Problem Journal</a>
+            <span class="user-avatar" aria-hidden="true">G</span>
+            <span class="user-label">Guest</span>
+            <span class="user-caret" aria-hidden="true">⌄</span>
+        </div>
     </header>
 
-
     <main class="analysis-container">
-
-
-        <!-- HEADER -->
-
         <section class="analysis-header">
-
-            <p class="eyebrow">
-                AI PROBLEM ANALYSIS
-            </p>
-
-            <h1>
-                Let's understand the problem.
-            </h1>
-
-            <p>
-                PROJECT PILOT analyzes the problems you noticed and
-                looks for meaningful opportunities for software solutions.
-            </p>
-
+            <p class="eyebrow">AI PROBLEM ANALYSIS</p>
+            <h1>Let's understand<br><span>the problem.</span></h1>
+            <p>PROJECT PILOT analyzes the problems you noticed and looks for meaningful opportunities for software solutions.</p>
+            <ul class="analysis-benefits">
+                <li><span aria-hidden="true">⌕</span><span>Analyze real<br>world problems</span></li>
+                <li><span aria-hidden="true">◈</span><span>Find meaningful<br>opportunities</span></li>
+                <li><span aria-hidden="true">💡</span><span>Get AI-powered<br>project suggestions</span></li>
+            </ul>
+            <p class="analysis-note">Real Problems<br>Lead to<br><strong>Real Solutions!</strong></p>
         </section>
-
-
-        <!-- ORIGINAL PROBLEM -->
 
         <section class="problem-section">
-
             <div class="section-label">
-                <span>01</span>
-
-                <div>
-                    <h2>Problem observed</h2>
-                    <p>The problem you logged.</p>
-                </div>
+                <span class="section-number">01</span>
+                <span class="section-icon" aria-hidden="true">▤</span>
+                <div><h2>Problem observed</h2><p>The problem you logged.</p></div>
             </div>
-
-
             <div class="original-problem">
-
-                <p>
-                    Students have to wait a long time in the college
-                    canteen during lunch hours.
-                </p>
-
+                <p>Students have to wait a long time in the college canteen during lunch hours.</p>
             </div>
-
         </section>
-
-
-        <!-- AI ANALYSIS -->
 
         <section class="analysis-section">
-
             <div class="section-label">
-                <span>02</span>
-
-                <div>
-                    <h2>AI analysis</h2>
-                    <p>What PROJECT PILOT found.</p>
-                </div>
+                <span class="section-number">02</span>
+                <span class="section-icon analysis-icon" aria-hidden="true">▣</span>
+                <div><h2>AI analysis</h2><p>What PROJECT PILOT found.</p></div>
             </div>
-
 
             <div class="analysis-grid">
-
-
-                <!-- CATEGORY -->
-
-                <div class="info-card">
-
-                    <span class="card-label">
-                        CATEGORY
-                    </span>
-
-                    <h3>
-                        Campus Services
-                    </h3>
-
-                </div>
-
-
-                <!-- SEVERITY -->
-
-                <div class="info-card">
-
-                    <span class="card-label">
-                        IMPACT
-                    </span>
-
-                    <h3>
-                        7 / 10
-                    </h3>
-
-                </div>
-
-
-                <!-- FREQUENCY -->
-
-                <div class="info-card">
-
-                    <span class="card-label">
-                        FREQUENCY
-                    </span>
-
-                    <h3>
-                        Daily
-                    </h3>
-
-                </div>
-
-
-                <!-- AFFECTED USERS -->
-
-                <div class="wide-card">
-
-                    <span class="card-label">
-                        AFFECTED USERS
-                    </span>
-
-                    <div class="tag-list">
-
-                        <span>Students</span>
-                        <span>Canteen Staff</span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- SUMMARY -->
-
-                <div class="wide-card">
-
-                    <span class="card-label">
-                        PROBLEM SUMMARY
-                    </span>
-
-                    <p>
-                        During lunch hours, a large number of students
-                        arrive at the canteen at the same time. Manual
-                        ordering and limited service capacity create
-                        long waiting times.
-                    </p>
-
-                </div>
-
-
-                <!-- CAUSES -->
-
-                <div class="wide-card">
-
-                    <span class="card-label">
-                        POSSIBLE CAUSES
-                    </span>
-
-                    <ul>
-
-                        <li>
-                            Manual food ordering
-                        </li>
-
-                        <li>
-                            High demand during lunch
-                        </li>
-
-                        <li>
-                            Limited service counters
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- SOLUTIONS -->
-
-                <div class="wide-card">
-
-                    <span class="card-label">
-                        POSSIBLE SOLUTIONS
-                    </span>
-
-                    <ul>
-
-                        <li>
-                            Allow students to pre-order food
-                        </li>
-
-                        <li>
-                            Provide digital order tracking
-                        </li>
-
-                        <li>
-                            Reduce physical queues
-                        </li>
-
-                    </ul>
-
-                </div>
-
+                <article class="info-card category-card">
+                    <span class="metric-icon" aria-hidden="true">◈</span>
+                    <div><span class="card-label">CATEGORY</span><h3>Campus Services</h3></div>
+                </article>
+                <article class="info-card impact-card">
+                    <span class="metric-icon" aria-hidden="true">♢</span>
+                    <div><span class="card-label">IMPACT</span><h3>7 / 10</h3></div>
+                </article>
+                <article class="info-card frequency-card">
+                    <span class="metric-icon" aria-hidden="true">◷</span>
+                    <div><span class="card-label">FREQUENCY</span><h3>Daily</h3></div>
+                </article>
+                <article class="wide-card users-card">
+                    <span class="card-label">AFFECTED USERS</span>
+                    <div class="tag-list"><span>Students</span><span>Canteen Staff</span></div>
+                </article>
+                <article class="wide-card summary-card">
+                    <span class="card-label">PROBLEM SUMMARY</span>
+                    <p>During lunch hours, a large number of students arrive at the canteen at the same time. Manual ordering and limited service capacity create long waiting times.</p>
+                </article>
+                <article class="wide-card causes-card">
+                    <span class="card-label">POSSIBLE CAUSES</span>
+                    <ul><li>Manual food ordering</li><li>High demand during lunch</li><li>Limited service counters</li></ul>
+                </article>
+                <article class="wide-card solutions-card">
+                    <span class="card-label">POSSIBLE SOLUTIONS</span>
+                    <ul><li>Allow students to pre-order food</li><li>Provide digital order tracking</li><li>Reduce physical queues</li></ul>
+                </article>
             </div>
-
         </section>
-
-
-        <!-- PROJECT OPPORTUNITY -->
 
         <section class="opportunity-section">
-
+            <div class="opportunity-icon" aria-hidden="true">🍴</div>
             <div class="opportunity-content">
-
-                <p class="eyebrow">
-                    POTENTIAL PROJECT
-                </p>
-
-                <h2>
-                    Smart Canteen Pre-Ordering System
-                </h2>
-
-                <p>
-                    A software system that allows students to browse
-                    available food, place orders before reaching the
-                    canteen, and track their order status.
-                </p>
-
-                <a href="/opportunity" class="primary-btn">
-                    Explore Project Opportunity →
-                </a>
-
+                <p class="eyebrow">POTENTIAL PROJECT</p>
+                <h2>Smart Canteen Pre-Ordering System</h2>
+                <p>A software system that allows students to browse available food, place orders before reaching the canteen, and track their order status.</p>
             </div>
-
+            <a href="{{ url_for('oppurtunity') }}" class="primary-btn">Explore Project Opportunity <span aria-hidden="true">→</span></a>
         </section>
-
-
     </main>
 
-
     <script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
-
+    <script src="{{ url_for('static', filename='js/user.js') }}"></script>
 </body>
-
 </html>

@@ -7,6 +7,9 @@
 
     <title>PROJECT PILOT — Create Profile</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
 </head>
 
@@ -14,11 +17,25 @@
 
     <header class="navbar">
 
-        <a href="/" class="logo">
-            PROJECT <span>PILOT</span>
+        <a href="{{ url_for('home') }}" class="logo" aria-label="Project Pilot home">
+            <span class="logo-mark" aria-hidden="true">🚀</span>
+            <span class="logo-project">PROJECT</span>
+            <span class="logo-pilot">PILOT</span>
         </a>
 
-        <a href="/" class="back-link">← Home</a>
+        <nav class="profile-nav" aria-label="Main navigation">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('home') }}#about">About</a>
+            <a href="{{ url_for('home') }}#how-it-works">How it Works</a>
+            <a href="{{ url_for('home') }}#resources">Resources</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="notification-button" type="button" aria-label="Notifications">♧</button>
+            <span class="user-avatar" aria-hidden="true">G</span>
+            <span class="user-label">Guest</span>
+            <span class="user-caret" aria-hidden="true">⌄</span>
+        </div>
 
     </header>
 
@@ -29,12 +46,18 @@
 
             <p class="eyebrow">PROJECT MATCHING</p>
 
-            <h1>Create your profile.</h1>
+            <h1>Create Your</h1>
 
             <p>
                 Tell PROJECT PILOT about your skills, team and project preferences.
                 We'll use this information to find suitable projects.
             </p>
+
+            <ul class="profile-benefits">
+                <li><span aria-hidden="true">◎</span><span>Personalized<br>project suggestions</span></li>
+                <li><span aria-hidden="true">♧</span><span>Better collaboration<br>opportunities</span></li>
+                <li><span aria-hidden="true">↗</span><span>Turn your skills<br>into real projects</span></li>
+            </ul>
 
         </section>
 
@@ -45,9 +68,9 @@
 
             <div class="progress-top">
 
-                <span id="step-label">Step 1 of 5</span>
+                <span id="step-label">Step 1 of 3</span>
 
-                <span id="progress-percent">20%</span>
+                <span id="progress-percent">33%</span>
 
             </div>
 
@@ -69,6 +92,31 @@
 
             <section class="step active" data-step="1">
 
+                <div class="personal-section">
+                    <div class="panel-heading">
+                        <span class="panel-icon" aria-hidden="true">♟</span>
+                        <div>
+                            <h2>Personal information</h2>
+                            <p>Let's start with the basics.</p>
+                        </div>
+                    </div>
+                    <div class="personal-grid">
+                        <label class="field-label" for="profile-name">
+                            User name <span aria-hidden="true">*</span>
+                            <input id="profile-name" name="username" type="text" maxlength="32" placeholder="Enter your user name" autocomplete="name" required>
+                        </label>
+                        <div class="photo-field">
+                            <span class="field-title">Profile photo</span>
+                            <div class="photo-controls">
+                                <div class="photo-preview" id="photo-preview" aria-label="Profile photo preview">●</div>
+                                <label class="upload-button" for="profile-photo">↑ <span>Upload photo</span></label>
+                                <input id="profile-photo" type="file" accept="image/png,image/jpeg" hidden>
+                            </div>
+                            <small>JPG or PNG, max 2 MB</small>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="step-heading">
 
                     <span>01</span>
@@ -82,6 +130,13 @@
                     </div>
 
                 </div>
+
+
+                <div class="skill-search-row">
+                    <input id="skill-search" type="search" placeholder="Search and add skills (e.g. Python, Java, React)">
+                    <button id="add-skill-button" type="button" class="add-skill-button"><span aria-hidden="true">＋</span> Add</button>
+                </div>
+                <div class="custom-skill-list" id="custom-skill-list" aria-live="polite"></div>
 
 
                 <!-- PROGRAMMING -->
@@ -404,7 +459,7 @@
             <!-- STEP 4 — DOMAIN -->
             <!-- ================================================= -->
 
-            <section class="step" data-step="4">
+            <section class="step" data-step="3">
 
                 <div class="step-heading">
 
@@ -482,7 +537,7 @@
             <!-- STEP 5 — DIFFICULTY -->
             <!-- ================================================= -->
 
-            <section class="step" data-step="5">
+            <section class="step" data-step="3">
 
                 <div class="step-heading">
 
@@ -540,6 +595,11 @@
 
             <!-- NAVIGATION -->
 
+            <label class="terms-row">
+                <input id="terms-checkbox" type="checkbox">
+                <span>I agree to the <a href="#terms">Terms &amp; Conditions</a> and <a href="#privacy">Privacy Policy</a>.</span>
+            </label>
+
             <div class="form-navigation">
 
                 <button
@@ -565,6 +625,7 @@
 
 
     <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/user.js') }}"></script>
 
 </body>
 

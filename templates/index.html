@@ -4,274 +4,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PROJECT PILOT</title>
-
+    <meta name="theme-color" content="#edf5ff">
+    <title>PROJECT PILOT | Find your direction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-
-            <a href="/" class="logo">
-                PROJECT <span>PILOT</span>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="logo" href="#home" aria-label="Project Pilot home">
+                <span class="logo-mark" aria-hidden="true">🚀</span>
+                <span class="logo-project">PROJECT</span>
+                <span class="logo-pilot">PILOT</span>
             </a>
 
-            <div class="nav-links">
-                <a href="#home">Home</a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a class="active" href="#home">Home</a>
                 <a href="#about">About</a>
-                <a href="#how-it-works">How It Works</a>
+                <a href="#how-it-works">How it Works</a>
+                <a href="#resources">Resources</a>
             </div>
 
-            <div class="team-badge">
-                TEAM 1
-            </div>
+            <a class="nav-cta" href="{{ url_for('profile') }}">Get Started <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
 
-        </div>
-    </nav>
-
-
-    <!-- Hero Section -->
     <main>
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="hero-wash" aria-hidden="true"></div>
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="hero-kicker"><span></span> GUIDE <b>•</b> EXPLORE <b>•</b> BUILD</p>
+                    <h1 id="hero-title">PROJECT<br><span>PILOT</span></h1>
+                    <h2>Find the right project.<br>Discover the right problem.</h2>
+                    <p class="hero-description">A project guidance system designed for<br class="desktop-break"> final-year students.</p>
+                    <p class="quote">“Don't start with a product. Start with a problem.”</p>
 
-        <section class="hero" id="home">
-
-            <div class="hero-content">
-
-                <p class="eyebrow">
-                    FINAL YEAR PROJECT GUIDANCE
-                </p>
-
-                <h1>
-                    Find the right project.
-                    <span>Start with the right problem.</span>
-                </h1>
-
-                <p class="hero-description">
-                    PROJECT PILOT helps students discover realistic final-year
-                    projects based on their skills, team, time and interests —
-                    while turning everyday problems into meaningful project ideas.
-                </p>
-
-                <p class="quote">
-                    "Don't start with a product. Start with a problem."
-                </p>
-
+                    <div class="hero-stats" aria-label="Project Pilot by the numbers">
+                        <div><strong>10K<span>+</span></strong><small>Students</small></div>
+                        <div><strong>500<span>+</span></strong><small>Project Ideas</small></div>
+                        <div><strong>95<span>%</span></strong><small>Satisfaction</small></div>
+                    </div>
+                </div>
             </div>
-
-
-            <!-- Simple visual -->
-            <div class="pilot-visual">
-
-                <div class="visual-node node-problem">
-                    <span>PROBLEM</span>
-                </div>
-
-                <div class="visual-node node-profile">
-                    <span>PROFILE</span>
-                </div>
-
-                <div class="visual-center">
-                    <strong>PILOT</strong>
-                </div>
-
-                <div class="visual-node node-ai">
-                    <span>AI</span>
-                </div>
-
-                <div class="visual-node node-project">
-                    <span>PROJECT</span>
-                </div>
-
-            </div>
-
+            <p class="hero-note hero-note-one">Problems today.<br><strong>Better tomorrow.</strong></p>
+            <p class="hero-note hero-note-two">Better Projects<br><strong>Brighter Futures</strong></p>
+            <a class="scroll-cue" href="#get-started" aria-label="Scroll to get started"><span></span></a>
         </section>
 
-
-        <!-- Main Actions -->
-        <section class="actions">
-
+        <section class="actions section-shell" id="get-started">
             <div class="section-heading">
-                <p class="eyebrow">GET STARTED</p>
-
-                <h2>
-                    What are you looking for?
-                </h2>
-
-                <p>
-                    Choose how you want PROJECT PILOT to help you.
-                </p>
+                <p class="eyebrow"><span></span> GET STARTED</p>
+                <h2>What do you want to do?</h2>
+                <p>Take the first step towards your project journey.</p>
             </div>
-
 
             <div class="action-grid">
-
-                <!-- Find Project -->
-                <a href="/profile" class="action-card">
-
-                    <div class="card-number">
-                        01
-                    </div>
-
-                    <div class="card-content">
-
-                        <h3>Find a Project</h3>
-
-                        <p>
-                            Create your profile and discover projects
-                            that match your skills, team size, time and interests.
-                        </p>
-
-                        <span class="card-link">
-                            Create Profile →
-                        </span>
-
-                    </div>
-
+                <a class="action-card profile-card" href="{{ url_for('profile') }}">
+                    <span class="card-orbit orbit-one" aria-hidden="true"></span>
+                    <span class="card-orbit orbit-two" aria-hidden="true"></span>
+                    <span class="action-icon" aria-hidden="true">✦</span>
+                    <span class="action-label">YOUR PROJECT JOURNEY</span>
+                    <span class="action-title">CREATE PROFILE</span>
+                    <span class="action-description">Tell us about your skills,<br>team, time and interests.</span>
+                    <span class="action-bottom">
+                        <span class="pill-list"><span>Skills</span><span>Team</span><span>Duration</span><span>Interests</span></span>
+                        <span class="circle-arrow" aria-hidden="true">↗</span>
+                    </span>
                 </a>
 
-
-                <!-- Discover Problem -->
-                <a href="/problems" class="action-card">
-
-                    <div class="card-number">
-                        02
-                    </div>
-
-                    <div class="card-content">
-
-                        <h3>Discover a Problem</h3>
-
-                        <p>
-                            Log everyday problems and use AI to explore
-                            their importance and potential project opportunities.
-                        </p>
-
-                        <span class="card-link">
-                            Log a Problem →
-                        </span>
-
-                    </div>
-
+                <a class="action-card problem-card" href="{{ url_for('problems') }}">
+                    <span class="card-orbit orbit-one" aria-hidden="true"></span>
+                    <span class="card-orbit orbit-two" aria-hidden="true"></span>
+                    <span class="action-icon" aria-hidden="true">✧</span>
+                    <span class="action-label">START WITH WHAT MATTERS</span>
+                    <span class="action-title">LOG A PROBLEM</span>
+                    <span class="action-description">Capture a problem<br>before you forget it.</span>
+                    <span class="action-bottom">
+                        <span class="pill-list"><span>Real Problems</span><span>Create Ideas</span><span>Real Impact</span></span>
+                        <span class="circle-arrow" aria-hidden="true">↗</span>
+                    </span>
                 </a>
-
             </div>
-
         </section>
 
-
-        <!-- Features -->
-        <section class="features" id="about">
-
-            <div class="feature">
-                <span>01</span>
-                <h3>Profile-Based</h3>
-                <p>
-                    Recommendations are based on your project preferences
-                    and technical skills.
-                </p>
+        <section class="features section-shell" id="about">
+            <div class="section-heading feature-heading" id="resources">
+                <p class="eyebrow"><span></span> BUILT FOR YOUR NEXT BIG IDEA</p>
+                <h2>A better way to find your direction.</h2>
             </div>
-
-            <div class="feature">
-                <span>02</span>
-                <h3>Problem-Driven</h3>
-                <p>
-                    Start from real problems instead of randomly choosing
-                    a project topic.
-                </p>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-icon feature-icon-blue" aria-hidden="true">✳</span>
+                    <p class="feature-index">01 / MATCH</p>
+                    <h3>PERSONALIZED PROJECTS</h3>
+                    <p>Get project ideas that match your skills, team, time and interests.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon feature-icon-orange" aria-hidden="true">⌁</span>
+                    <p class="feature-index">02 / DISCOVER</p>
+                    <h3>PROBLEM-FIRST THINKING</h3>
+                    <p>Learn to identify real-world problems and think deeper.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon feature-icon-violet" aria-hidden="true">✧</span>
+                    <p class="feature-index">03 / ANALYZE</p>
+                    <h3>AI ANALYSIS</h3>
+                    <p>Get AI-powered insights, possibilities and direction for your ideas.</p>
+                </article>
             </div>
-
-            <div class="feature">
-                <span>03</span>
-                <h3>AI-Assisted</h3>
-                <p>
-                    AI helps analyze problems and explore possible
-                    software solutions.
-                </p>
-            </div>
-
         </section>
 
-
-        <!-- How it works -->
-        <section class="how-it-works" id="how-it-works">
-
-            <div class="section-heading">
-                <p class="eyebrow">HOW IT WORKS</p>
-
-                <h2>
-                    From profile or problem to project.
-                </h2>
+        <section class="journey section-shell" id="how-it-works">
+            <div class="journey-copy">
+                <p class="eyebrow"><span></span> HOW IT WORKS</p>
+                <h2>From a first thought<br>to a project worth building.</h2>
             </div>
-
-            <div class="steps">
-
-                <div class="step">
-                    <span>01</span>
-                    <h3>Tell us about you</h3>
-                    <p>
-                        Add your skills, team size, available time,
-                        domain and difficulty preference.
-                    </p>
-                </div>
-
-                <div class="step">
-                    <span>02</span>
-                    <h3>Explore</h3>
-                    <p>
-                        Browse projects that fit your profile,
-                        or record problems you encounter.
-                    </p>
-                </div>
-
-                <div class="step">
-                    <span>03</span>
-                    <h3>Analyze</h3>
-                    <p>
-                        Let the system compare requirements or
-                        analyze your real-world problems.
-                    </p>
-                </div>
-
-                <div class="step">
-                    <span>04</span>
-                    <h3>Build</h3>
-                    <p>
-                        Turn a suitable idea into a realistic
-                        final-year project.
-                    </p>
-                </div>
-
+            <div class="journey-steps">
+                <div><span>01</span><p>Share what you know</p></div>
+                <div><span>02</span><p>Explore what matters</p></div>
+                <div><span>03</span><p>Build with direction</p></div>
             </div>
-
         </section>
 
-
-        <!-- Closing -->
-        <section class="closing">
-
-            <p class="eyebrow">PROJECT PILOT</p>
-
-            <h2>
-                Don't start with a product.
-                <br>
-                Start with a problem.
-            </h2>
-
+        <section class="closing" aria-label="Project Pilot mission">
+            <p>FROM PROBLEMS <span>TO</span> POSSIBILITIES</p>
+            <span class="closing-spark" aria-hidden="true">✦</span>
         </section>
-
     </main>
 
-
-    <footer>
-        <p>PROJECT PILOT · TEAM 1</p>
-    </footer>
-
-
+    <footer class="site-footer"><a href="#home">🚀 PROJECT PILOT</a><span>Make your next idea count.</span></footer>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-
 </body>
 </html>

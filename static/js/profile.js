@@ -1,6 +1,6 @@
 let currentStep = 1;
 
-const totalSteps = 5;
+const totalSteps = 3;
 
 const steps = document.querySelectorAll(".step");
 
@@ -19,7 +19,7 @@ const progressPercent = document.getElementById("progress-percent");
 function showStep(stepNumber) {
 
     steps.forEach(step => {
-        step.classList.remove("active");
+        step.classList.toggle("active", Number(step.dataset.step) === stepNumber);
     });
 
     document
@@ -27,7 +27,7 @@ function showStep(stepNumber) {
         .classList.add("active");
 
 
-    const percentage = (stepNumber / totalSteps) * 100;
+    const percentage = Math.round((stepNumber / totalSteps) * 100);
 
     progressFill.style.width = `${percentage}%`;
 
@@ -82,6 +82,18 @@ function validateStep() {
 
     if (currentStep === 1) {
 
+        const nameInput = document.getElementById("profile-name");
+
+        if (!nameInput.value.trim()) {
+
+            nameInput.focus();
+
+            alert("Please enter your user name.");
+
+            return false;
+
+        }
+
         const selectedSkills =
             currentSection.querySelectorAll(
                 'input[name="skills"]:checked'
@@ -99,24 +111,26 @@ function validateStep() {
     }
 
 
-    /* STEPS 2–5 */
+    /* TEAM SIZE, DURATION, DOMAIN AND DIFFICULTY */
 
     if (currentStep > 1) {
 
-        const checked =
-            currentSection.querySelector(
-                "input:checked"
-            );
+        const requiredGroups = currentStep === 2
+            ? ["team_size"]
+            : ["duration", "domain", "difficulty"];
 
-
-        if (!checked) {
-
-            alert("Please select an option before continuing.");
-
-            return false;
-
+        for (const groupName of requiredGroups) {
+            if (!document.querySelector(`input[name="${groupName}"]:checked`)) {
+                alert("Please complete each project preference before continuing.");
+                return false;
+            }
         }
 
+    }
+
+    if (currentStep === totalSteps && !document.getElementById("terms-checkbox").checked) {
+        alert("Please agree to the terms before submitting your profile.");
+        return false;
     }
 
 
@@ -277,3 +291,87 @@ async function submitProfile() {
 /* ============================= */
 
 showStep(currentStep);
+
+const skillSearch = document.getElementById("skill-search");
+const addSkillButton = document.getElementById("add-skill-button");
+const customSkillList = document.getElementById("custom-skill-list");
+
+function filterSkills() {
+    const query = skillSearch.value.trim().toLowerCase();
+
+    document.querySelectorAll(".skill-group .option").forEach(option => {
+        option.hidden = query !== "" && !option.textContent.toLowerCase().includes(query);
+    });
+}
+
+function addCustomSkill() {
+    const skillName = skillSearch.value.trim();
+    if (!skillName) return;
+
+    const existingSkill = [...document.querySelectorAll('input[name="skills"]')]
+        .find(input => input.value.toLowerCase() === skillName.toLowerCase());
+
+    if (existingSkill) {
+        existingSkill.checked = true;
+    } else {
+        const item = document.createElement("div");
+        item.className = "custom-skill-item";
+
+        const label = document.createElement("label");
+        label.className = "option";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.name = "skills";
+        checkbox.value = skillName;
+        checkbox.checked = true;
+
+        const text = document.createElement("span");
+        text.textContent = skillName;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-skill-button";
+        removeButton.setAttribute("aria-label", `Remove ${skillName}`);
+        removeButton.textContent = "×";
+        removeButton.addEventListener("click", () => item.remove());
+
+        label.append(checkbox, text);
+        item.append(label, removeButton);
+        customSkillList.append(item);
+    }
+
+    skillSearch.value = "";
+    filterSkills();
+}
+
+skillSearch.addEventListener("input", filterSkills);
+addSkillButton.addEventListener("click", addCustomSkill);
+skillSearch.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        addCustomSkill();
+    }
+});
+
+const photoInput = document.getElementById("profile-photo");
+const photoPreview = document.getElementById("photo-preview");
+
+photoInput.addEventListener("change", () => {
+    const file = photoInput.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/") || file.size > 2 * 1024 * 1024) {
+        alert("Choose an image smaller than 2 MB.");
+        photoInput.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+        photoPreview.style.backgroundImage = `url("${reader.result}")`;
+        photoPreview.classList.add("has-photo");
+        photoPreview.textContent = "";
+    });
+    reader.readAsDataURL(file);
+});
