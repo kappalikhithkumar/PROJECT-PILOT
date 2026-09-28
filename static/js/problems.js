@@ -1,41 +1,63 @@
-const problemInput = document.getElementById("problem-input");
-const logButton = document.getElementById("log-button");
+// =========================
+// ELEMENTS
+// =========================
 
-const characterCount = document.getElementById("character-count");
+const problemInput =
+    document.getElementById("problem-input");
 
-const problemList = document.getElementById("problem-list");
-const emptyState = document.getElementById("empty-state");
+const logButton =
+    document.getElementById("log-button");
 
-const selectedCount = document.getElementById("selected-count");
+const characterCount =
+    document.getElementById("character-count");
 
-const analyzeArea = document.getElementById("analyze-area");
-const analyzeButton = document.getElementById("analyze-button");
+const problemList =
+    document.getElementById("problem-list");
 
-const select = document.getElementById("selected");
+const emptyState =
+    document.getElementById("empty-state");
+
+const selectedCount =
+    document.getElementById("selected-count");
+
+const analyzeArea =
+    document.getElementById("analyze-area");
+
+const analyzeButton =
+    document.getElementById("analyze-button");
+
+
+// =========================
+// DATA
+// =========================
 
 let problems = [];
 
+const MAX_SELECTED = 3;
 
-/* =========================
-   CHARACTER COUNT
-========================= */
+
+// =========================
+// CHARACTER COUNT
+// =========================
 
 problemInput.addEventListener("input", () => {
 
     const length = problemInput.value.length;
 
-    characterCount.textContent = `${length} / 500`;
+    characterCount.textContent =
+        `${length} / 500`;
 
 });
 
 
-/* =========================
-   LOG PROBLEM
-========================= */
+// =========================
+// LOG PROBLEM
+// =========================
 
 logButton.addEventListener("click", async () => {
 
-    const text = problemInput.value.trim();
+    const text =
+        problemInput.value.trim();
 
 
     if (text === "") {
@@ -43,55 +65,62 @@ logButton.addEventListener("click", async () => {
         alert("Please describe a problem first.");
 
         return;
-
     }
 
 
     try {
 
-        const response = await fetch("/api/problems", {
+        const response =
+            await fetch("/api/problems", {
 
-            method: "POST",
+                method: "POST",
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-            body: JSON.stringify({
-                problem: text
-            })
+                body: JSON.stringify({
+                    problem: text
+                })
 
-        });
+            });
 
 
-        const data = await response.json();
+        const data =
+            await response.json();
 
 
         if (!response.ok) {
 
-            alert(data.error || "Failed to save problem.");
+            alert(
+                data.error ||
+                "Failed to save problem."
+            );
 
             return;
-
         }
 
 
         const problem = {
 
             id: data.id,
+
             text: data.text,
-            selected: false,
-            date: data.date
+
+            date: data.date,
+
+            selected: false
 
         };
 
 
-        problems.push(problem);
+        problems.unshift(problem);
 
 
         problemInput.value = "";
 
-        characterCount.textContent = "0 / 500";
+        characterCount.textContent =
+            "0 / 500";
 
 
         renderProblems();
@@ -99,88 +128,115 @@ logButton.addEventListener("click", async () => {
 
     } catch (error) {
 
-        console.error("Error:", error);
+        console.error(
+            "Error logging problem:",
+            error
+        );
 
-        alert("Could not connect to the server.");
+        alert(
+            "Could not connect to the server."
+        );
 
     }
 
 });
 
 
-/* =========================
-   LOAD PROBLEMS FROM DATABASE
-========================= */
+// =========================
+// LOAD PROBLEMS
+// =========================
 
 async function loadProblems() {
 
     try {
 
-        const response = await fetch("/api/problems");
+        const response =
+            await fetch("/api/problems");
 
-        const data = await response.json();
+
+        const data =
+            await response.json();
 
 
         if (!response.ok) {
 
-            console.error("Failed to load problems.");
+            console.error(
+                "Failed to load problems."
+            );
 
             return;
-
         }
 
 
         problems = data;
+
 
         renderProblems();
 
 
     } catch (error) {
 
-        console.error("Error loading problems:", error);
+        console.error(
+            "Error loading problems:",
+            error
+        );
 
     }
 
 }
 
 
-/* =========================
-   DISPLAY PROBLEMS
-========================= */
+// =========================
+// DISPLAY PROBLEMS
+// =========================
 
 function renderProblems() {
 
     problemList.innerHTML = "";
 
 
+    // -------------------------
+    // EMPTY STATE
+    // -------------------------
+
     if (problems.length === 0) {
 
-        emptyState.style.display = "block";
+        emptyState.style.display =
+            "block";
 
-        analyzeArea.classList.add("hidden");
-
-        select.innerHTML = "";
+        analyzeArea.classList.add(
+            "hidden"
+        );
 
         updateSelectedCount();
 
         return;
-
     }
 
 
-    emptyState.style.display = "none";
+    emptyState.style.display =
+        "none";
 
+
+    // -------------------------
+    // CREATE PROBLEM CARDS
+    // -------------------------
 
     problems.forEach(problem => {
 
-        const card = document.createElement("div");
+        const card =
+            document.createElement("div");
 
-        card.className = "problem-card";
+
+        card.className =
+            "problem-card";
 
 
         if (problem.selected) {
 
-            card.classList.add("selected");
+            card.classList.add(
+                "selected"
+            );
 
         }
 
@@ -201,6 +257,7 @@ function renderProblems() {
                 </div>
 
                 <button
+                    type="button"
                     class="delete-button"
                     data-delete-id="${problem.id}"
                 >
@@ -210,36 +267,44 @@ function renderProblems() {
             </div>
 
             <div class="problem-date">
-                Logged on ${problem.date}
+                Logged on ${escapeHTML(problem.date)}
             </div>
 
         `;
 
 
+        // -------------------------
+        // CARD CLICK
+        // -------------------------
+
+        card.addEventListener(
+            "click",
+            (event) => {
+
+                // Don't select when clicking
+                // checkbox or delete button.
+
+                if (
+                    event.target.closest(
+                        ".delete-button"
+                    ) ||
+                    event.target.closest(
+                        ".problem-checkbox"
+                    )
+                ) {
+                    return;
+                }
+
+
+                toggleProblem(
+                    problem.id
+                );
+
+            }
+        );
+
+
         problemList.appendChild(card);
-
-    });
-
-
-    /* =========================
-       DISPLAY SELECTED PROBLEMS
-    ========================= */
-
-    const selectedProblems =
-        problems.filter(problem => problem.selected);
-
-
-    select.innerHTML = "";
-
-
-    selectedProblems.forEach(problem => {
-
-        const selectedProblem =
-            document.createElement("div");
-
-        selectedProblem.textContent = problem.text;
-
-        select.appendChild(selectedProblem);
 
     });
 
@@ -253,9 +318,71 @@ function renderProblems() {
 }
 
 
-/* =========================
-   CHECKBOXES
-========================= */
+// =========================
+// TOGGLE PROBLEM
+// =========================
+
+function toggleProblem(id) {
+
+    const problem =
+        problems.find(
+            item => item.id === id
+        );
+
+
+    if (!problem) {
+        return;
+    }
+
+
+    // -------------------------
+    // UNSELECT
+    // -------------------------
+
+    if (problem.selected) {
+
+        problem.selected = false;
+
+        renderProblems();
+
+        return;
+    }
+
+
+    // -------------------------
+    // MAXIMUM LIMIT
+    // -------------------------
+
+    const selectedTotal =
+        problems.filter(
+            item => item.selected
+        ).length;
+
+
+    if (selectedTotal >= MAX_SELECTED) {
+
+        alert(
+            "You can analyze up to 3 problems at a time."
+        );
+
+        return;
+    }
+
+
+    // -------------------------
+    // SELECT
+    // -------------------------
+
+    problem.selected = true;
+
+    renderProblems();
+
+}
+
+
+// =========================
+// CHECKBOXES
+// =========================
 
 function addCheckboxListeners() {
 
@@ -272,12 +399,45 @@ function addCheckboxListeners() {
 
 
             const problem =
-                problems.find(item => item.id === id);
+                problems.find(
+                    item => item.id === id
+                );
 
 
-            if (problem) {
+            if (!problem) {
+                return;
+            }
 
-                problem.selected = checkbox.checked;
+
+            // Checkbox was checked
+            if (checkbox.checked) {
+
+                const selectedTotal =
+                    problems.filter(
+                        item => item.selected
+                    ).length;
+
+
+                if (selectedTotal >= MAX_SELECTED) {
+
+                    checkbox.checked = false;
+
+                    alert(
+                        "You can analyze up to 3 problems at a time."
+                    );
+
+                    return;
+                }
+
+
+                problem.selected = true;
+
+            }
+
+            // Checkbox was unchecked
+            else {
+
+                problem.selected = false;
 
             }
 
@@ -290,42 +450,97 @@ function addCheckboxListeners() {
 
 }
 
-/* =========================
-   DELETE
-========================= */
+
+// =========================
+// DELETE
+// =========================
 
 function addDeleteListeners() {
 
     const deleteButtons =
-        document.querySelectorAll(".delete-button");
+        document.querySelectorAll(
+            ".delete-button"
+        );
 
 
     deleteButtons.forEach(button => {
 
-        button.addEventListener("click", () => {
+        button.addEventListener(
+            "click",
+            async (event) => {
 
-            const id =
-                Number(button.dataset.deleteId);
-
-
-            problems =
-                problems.filter(
-                    problem => problem.id !== id
-                );
+                event.stopPropagation();
 
 
-            renderProblems();
+                const id =
+                    Number(
+                        button.dataset.deleteId
+                    );
 
-        });
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/api/problems",
+                            {
+                                method: "DELETE",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+                                    id: id
+                                })
+                            }
+                        );
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "Failed to delete problem."
+                        );
+
+                    }
+
+
+                    problems =
+                        problems.filter(
+                            problem =>
+                                problem.id !== id
+                        );
+
+
+                    renderProblems();
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Error deleting problem:",
+                        error
+                    );
+
+                    alert(
+                        "Could not delete the problem."
+                    );
+
+                }
+
+            }
+        );
 
     });
 
 }
 
 
-/* =========================
-   SELECTED COUNT
-========================= */
+// =========================
+// SELECTED COUNT
+// =========================
 
 function updateSelectedCount() {
 
@@ -335,103 +550,182 @@ function updateSelectedCount() {
         ).length;
 
 
-    selectedCount.textContent = count;
+    selectedCount.textContent =
+        count;
 
+
+    // -------------------------
+    // SHOW / HIDE ANALYZE AREA
+    // -------------------------
 
     if (count > 0) {
 
-        analyzeArea.classList.remove("hidden");
+        analyzeArea.classList.remove(
+            "hidden"
+        );
 
     } else {
 
-        analyzeArea.classList.add("hidden");
+        analyzeArea.classList.add(
+            "hidden"
+        );
 
     }
 
 }
 
 
-/* =========================
-   ANALYZE
-========================= */
+// =========================
+// ANALYZE
+// =========================
 
-analyzeButton.addEventListener("click", async () => {
+analyzeButton.addEventListener(
+    "click",
+    async () => {
 
-    
-
-    const selectedProblems =
-        problems.filter(problem => problem.selected);
-
-
-
-    if (selectedProblems.length === 0) {
-
-        alert("Please select at least one problem.");
-
-        return;
-
-    }
+        const selectedProblems =
+            problems.filter(
+                problem => problem.selected
+            );
 
 
-    try {
+        // -------------------------
+        // VALIDATION
+        // -------------------------
 
-        const response = await fetch("/api/analyze", {
+        if (selectedProblems.length === 0) {
 
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                problems: selectedProblems
-            })
-
-        });
-
-
-        const data = await response.json();
-
-
-        if (!response.ok) {
-
-            alert(data.error || "Failed to send problems.");
+            alert(
+                "Please select at least one problem."
+            );
 
             return;
-
         }
 
 
-        window.location.href = "/analyze";
+        // -------------------------
+        // GET IDS
+        // -------------------------
+
+        const selectedIds =
+            selectedProblems.map(
+                problem => problem.id
+            );
 
 
-    } catch (error) {
+        try {
 
-        console.error("Error:", error);
+            analyzeButton.disabled = true;
 
-        alert("Could not connect to the server.");
+            analyzeButton.textContent =
+                "Analyzing...";
+
+
+            // -------------------------
+            // SEND TO FLASK
+            // -------------------------
+
+            const response =
+                await fetch(
+                    "/api/analyze",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            problem_ids:
+                                selectedIds
+                        })
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                alert(
+                    data.error ||
+                    "Failed to analyze problems."
+                );
+
+                return;
+            }
+
+
+            // -------------------------
+            // SAVE FOR ANALYSIS PAGE
+            // -------------------------
+
+            sessionStorage.setItem(
+                "selectedProblems",
+                JSON.stringify(
+                    data.problems
+                )
+            );
+
+
+            // -------------------------
+            // GO TO ANALYSIS
+            // -------------------------
+
+            window.location.href =
+                "/analyze";
+
+
+        } catch (error) {
+
+            console.error(
+                "Error analyzing problems:",
+                error
+            );
+
+            alert(
+                "Could not connect to the server."
+            );
+
+
+        } finally {
+
+            analyzeButton.disabled = false;
+
+            analyzeButton.textContent =
+                "Analyze Problems →";
+
+        }
 
     }
+);
 
-});
 
-/* =========================
-   SECURITY
-========================= */
+// =========================
+// SECURITY
+// =========================
 
 function escapeHTML(text) {
 
-    const div = document.createElement("div");
+    const div =
+        document.createElement("div");
 
-    div.textContent = text;
+
+    div.textContent =
+        text;
+
 
     return div.innerHTML;
 
 }
 
 
-/* =========================
-   INITIAL LOAD
-========================= */
+// =========================
+// INITIAL LOAD
+// =========================
 
 loadProblems();

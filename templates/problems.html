@@ -2,23 +2,20 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>PROJECT PILOT — Problem Journal</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/problems.css') }}">
-
 </head>
-
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- =========================
+         NAVBAR
+    ========================== -->
 
     <header class="navbar">
 
@@ -35,8 +32,9 @@
 
     <main class="problems-container">
 
-
-        <!-- PAGE HEADER -->
+        <!-- =========================
+             PAGE HEADER
+        ========================== -->
 
         <section class="page-header">
 
@@ -49,15 +47,17 @@
             </h1>
 
             <p>
-                Notice something frustrating, inefficient, or difficult
-                in everyday life? Write it down before you forget it.
+                Notice something frustrating, inefficient, or difficult?
+                Write it down. PROJECT PILOT will help you explore
+                whether it could become a software project.
             </p>
 
         </section>
 
 
-
-        <!-- LOG PROBLEM -->
+        <!-- =========================
+             LOG PROBLEM
+        ========================== -->
 
         <section class="log-section">
 
@@ -65,9 +65,16 @@
 
                 <span>01</span>
 
-                <h2>
-                    Log a problem
-                </h2>
+                <div>
+                    <h2>
+                        What problem did you notice?
+                    </h2>
+
+                    <p>
+                        Don't worry about the solution yet. Just describe
+                        the problem in your own words.
+                    </p>
+                </div>
 
             </div>
 
@@ -76,7 +83,7 @@
 
                 <textarea
                     id="problem-input"
-                    placeholder="Describe a problem you've noticed..."
+                    placeholder="Describe the problem you've noticed..."
                     maxlength="500"
                 ></textarea>
 
@@ -86,7 +93,6 @@
                     <span id="character-count">
                         0 / 500
                     </span>
-
 
                     <button
                         type="button"
@@ -103,8 +109,9 @@
         </section>
 
 
-
-        <!-- SAVED PROBLEMS -->
+        <!-- =========================
+             PROBLEM JOURNAL
+        ========================== -->
 
         <section class="journal-section">
 
@@ -121,7 +128,7 @@
                         </h2>
 
                         <p>
-                            Select problems you want PROJECT PILOT to analyze.
+                            Select up to 3 problems for PROJECT PILOT to analyze.
                         </p>
 
                     </div>
@@ -135,83 +142,72 @@
                         0
                     </strong>
 
-                    selected
+                    <span>
+                        / 3 selected
+                    </span>
 
                 </div>
 
             </div>
 
 
+            <!-- =========================
+                 EMPTY STATE
+            ========================== -->
 
-            <!-- EMPTY STATE -->
-
-            <div id="empty-state"
-                 class="empty-state">
+            <div
+                id="empty-state"
+                class="empty-state"
+            >
 
                 <div class="empty-icon">
                     +
                 </div>
 
-
                 <h3>
                     Your journal is empty.
                 </h3>
 
-
                 <p>
-                    Start by logging a problem you've noticed.
+                    Start by writing down a problem you've noticed.
+                    You don't need to know the solution yet.
                 </p>
 
             </div>
 
 
+            <!-- =========================
+                 PROBLEM LIST
+            ========================== -->
 
-            <!-- PROBLEM LIST -->
+            <div
+                id="problem-list"
+                class="problem-list"
+            >
 
-            <div id="problem-list"
-                 class="problem-list">
-
-                <!-- JavaScript will add problem cards here -->
-
-            </div>
-
-
-
-            <!-- SELECTED PROBLEMS -->
-
-            <div class="selected-section">
-
-                <h3>
-                    Selected Problems
-                </h3>
-
-
-                <div id="selected">
-
-                    <!-- JavaScript will add selected problems here -->
-
-                </div>
+                <!-- JavaScript creates problem cards here -->
 
             </div>
 
 
-
-            <!-- ANALYZE AREA -->
+            <!-- =========================
+                 ANALYZE AREA
+            ========================== -->
 
             <div
                 id="analyze-area"
                 class="analyze-area hidden"
             >
 
-                <div>
+                <div class="analyze-message">
 
                     <strong>
-                        Ready to analyze?
+                        Ready to explore?
                     </strong>
 
-
                     <p>
-                        Select the problems you want AI to evaluate.
+                        PROJECT PILOT will analyze your selected
+                        problems for software project potential.
                     </p>
 
                 </div>
@@ -222,18 +218,19 @@
                     id="analyze-button"
                     class="primary-btn"
                 >
-                    Analyze Selected →
+                    Analyze Problems →
                 </button>
 
             </div>
-
 
         </section>
 
     </main>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
 
     <script src="{{ url_for('static', filename='js/problems.js') }}"></script>
 

@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -9,11 +10,10 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/analyze.css') }}">
+
 </head>
 
 <body>
-
-    <!-- NAVBAR -->
 
     <header class="navbar">
 
@@ -30,8 +30,7 @@
 
     <main class="analysis-container">
 
-
-        <!-- HEADER -->
+        <!-- PAGE HEADER -->
 
         <section class="analysis-header">
 
@@ -40,230 +39,49 @@
             </p>
 
             <h1>
-                Let's understand the problem.
+                Let's understand the problems.
             </h1>
 
             <p>
-                PROJECT PILOT analyzes the problems you noticed and
-                looks for meaningful opportunities for software solutions.
+                PROJECT PILOT analyzes the problems you noticed
+                and looks for meaningful opportunities for
+                software solutions.
             </p>
 
         </section>
 
 
-        <!-- ORIGINAL PROBLEM -->
-
-        <section class="problem-section">
-
-            <div class="section-label">
-                <span>01</span>
-
-                <div>
-                    <h2>Problem observed</h2>
-                    <p>The problem you logged.</p>
-                </div>
-            </div>
-
-
-            <div class="original-problem">
-
-                <div id="selected-problem"> 
-                    {% for problem in problems %}
-                    <p>
-                        {{ problem.text }}
-                    </p>
-                    {% endfor %}
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- AI ANALYSIS -->
+        <!-- ANALYSIS RESULTS -->
 
         <section class="analysis-section">
 
             <div class="section-label">
-                <span>02</span>
+
+                <span>01</span>
 
                 <div>
-                    <h2>AI analysis</h2>
-                    <p>What PROJECT PILOT found.</p>
-                </div>
-            </div>
 
-
-            <div class="analysis-grid">
-
-
-                <!-- CATEGORY -->
-
-                <div class="info-card">
-
-                    <span class="card-label">
-                        CATEGORY
-                    </span>
-
-                    <h3>
-                        Campus Services
-                    </h3>
-
-                </div>
-
-
-                <!-- SEVERITY -->
-
-                <div class="info-card">
-
-                    <span class="card-label">
-                        IMPACT
-                    </span>
-
-                    <h3>
-                        7 / 10
-                    </h3>
-
-                </div>
-
-
-                <!-- FREQUENCY -->
-
-                <div class="info-card">
-
-                    <span class="card-label">
-                        FREQUENCY
-                    </span>
-
-                    <h3>
-                        Daily
-                    </h3>
-
-                </div>
-
-
-                <!-- AFFECTED USERS -->
-
-                <div class="wide-card">
-
-                    <span class="card-label">
-                        AFFECTED USERS
-                    </span>
-
-                    <div class="tag-list">
-
-                        <span>Students</span>
-                        <span>Canteen Staff</span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- SUMMARY -->
-
-                <div class="wide-card">
-
-                    <span class="card-label">
-                        PROBLEM SUMMARY
-                    </span>
+                    <h2>
+                        What PROJECT PILOT found
+                    </h2>
 
                     <p>
-                        During lunch hours, a large number of students
-                        arrive at the canteen at the same time. Manual
-                        ordering and limited service capacity create
-                        long waiting times.
+                        Analysis of your selected problems.
                     </p>
 
                 </div>
 
-
-                <!-- CAUSES -->
-
-                <div class="wide-card">
-
-                    <span class="card-label">
-                        POSSIBLE CAUSES
-                    </span>
-
-                    <ul>
-
-                        <li>
-                            Manual food ordering
-                        </li>
-
-                        <li>
-                            High demand during lunch
-                        </li>
-
-                        <li>
-                            Limited service counters
-                        </li>
-
-                    </ul>
-
-                </div>
+            </div>
 
 
-                <!-- SOLUTIONS -->
+            <!-- JavaScript will create
+                 problem analysis cards here -->
 
-                <div class="wide-card">
-
-                    <span class="card-label">
-                        POSSIBLE SOLUTIONS
-                    </span>
-
-                    <ul>
-
-                        <li>
-                            Allow students to pre-order food
-                        </li>
-
-                        <li>
-                            Provide digital order tracking
-                        </li>
-
-                        <li>
-                            Reduce physical queues
-                        </li>
-
-                    </ul>
-
-                </div>
+            <div id="analysis-results">
 
             </div>
 
         </section>
-
-
-        <!-- PROJECT OPPORTUNITY -->
-
-        <section class="opportunity-section">
-
-            <div class="opportunity-content">
-
-                <p class="eyebrow">
-                    POTENTIAL PROJECT
-                </p>
-
-                <h2>
-                    Smart Canteen Pre-Ordering System
-                </h2>
-
-                <p>
-                    A software system that allows students to browse
-                    available food, place orders before reaching the
-                    canteen, and track their order status.
-                </p>
-
-                <a href="/opportunity" class="primary-btn">
-                    Explore Project Opportunity →
-                </a>
-
-            </div>
-
-        </section>
-
 
     </main>
 

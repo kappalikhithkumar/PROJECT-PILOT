@@ -1,42 +1,25 @@
 from flask import Flask, render_template, request, jsonify
-import sqlite3
-from datetime import datetime
+import database as db
 
-
+# flask app creation
 app = Flask(__name__)
 
+# home page
+@app.route("/")
+def home():
+    return render_template("index.html")
 
-# =========================
-# DATABASE INITIALIZATION
-# =========================
-
-def init_db():
-
-    conn = sqlite3.connect("project_pilot.db")
-
-    cursor = conn.cursor()
-
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS problems (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            problem TEXT NOT NULL,
-            date TEXT NOT NULL
-        )
-    """)
-
-    conn.commit()
-    conn.close()
+# problems page
+@app.route("/problems")
+def problems():
+    return render_template("problems.html")
 
 
-# =========================
-# PROFILE
-# =========================
 
 @app.route("/profile", methods=["POST","GET"])
 def profile():
 
     if request.method == "GET":
-
         return render_template("profile.html")
 
     elif request.method == "POST":
@@ -49,196 +32,103 @@ def profile():
         domain = info["domain"]
         difficulty = info["difficulty"]
 
-        print("Skills:", skills)
-        print("Team Size:", team_size)
-        print("Duration:", duration)
-        print("Domain:", domain)
-        print("Difficulty:", difficulty)
-
+        db.save_profile(skills, team_size, duration, domain, difficulty)
+        
         return {
             "message": "Profile received"
         }
 
+    return None
 
-# =========================
-# HOME
-# =========================
+# add, select, delete problems
+@app.route("/api/problems", methods=["POST", "GET", "DELETE"])
+def manage_problems():
 
-@app.route("/")
-def home():
+    try:
 
-    return render_template("index.html")
+        if request.method == "POST":
+
+            data = request.get_json()
+
+            problem_text = data.get("problem")
+
+            if not problem_text:
+
+                return jsonify({
+                    "error": "Problem is required"
+                }), 400
 
 
-# =========================
-# PROBLEMS PAGE
-# =========================
+            problem_id, date = db.save_problem(problem_text)
 
-@app.route("/problems")
-def problems():
+            return jsonify({
+                    "id": problem_id,
+                    "text": problem_text,
+                    "date": date,
+                    "selected": False
+                }), 201
 
-    return render_template("problems.html")
 
+        elif request.method == "GET":
+            problems_list = db.get_problems()
+            return jsonify(problems_list)
+            
 
-# =========================
-# ADD PROBLEM
-# =========================
+        elif request.method == "DELETE":
+            data = request.get_json()
+            problem_id = data['id']
+            
+            db.delete_problem(problem_id)
 
-@app.route("/api/problems", methods=["POST"])
-def add_problem():
+            return jsonify({
+                "id" : problem_id
+            })
+        
 
-    data = request.get_json()
-
-    problem_text = data.get("problem")
-
-    if not problem_text:
-
+    except Exception as error:
+        print("Error in problems API:", error)
         return jsonify({
-            "error": "Problem is required"
-        }), 400
+            "error": "Something went wrong"
+        }), 500
 
 
-    date = datetime.now().strftime("%d/%m/%Y")
 
 
-    conn = sqlite3.connect("project_pilot.db")
 
-    cursor = conn.cursor()
-
-
-    cursor.execute(
-        """
-        INSERT INTO problems (problem, date)
-        VALUES (?, ?)
-        """,
-        (problem_text, date)
-    )
-
-
-    problem_id = cursor.lastrowid
-
-
-    conn.commit()
-    conn.close()
-
-
-    return jsonify({
-        "id": problem_id,
-        "text": problem_text,
-        "date": date,
-        "selected": False
-    }), 201
-
-
-# =========================
-# GET ALL PROBLEMS
-# =========================
-
-@app.route("/api/problems", methods=["GET"])
-def get_problems():
-
-    conn = sqlite3.connect("project_pilot.db")
-
-    cursor = conn.cursor()
-
-
-    cursor.execute(
-        """
-        SELECT id, problem, date
-        FROM problems
-        ORDER BY id DESC
-        """
-    )
-
-
-    rows = cursor.fetchall()
-
-    conn.close()
-
-
-    problems_list = []
-
-
-    for row in rows:
-
-        problems_list.append({
-
-            "id": row[0],
-            "text": row[1],
-            "date": row[2],
-            "selected": False
-
-        })
-
-
-    return jsonify(problems_list)
 
 
 # =========================
 # ANALYZE
 # =========================
 
-
 @app.route("/api/analyze", methods=["POST"])
-def selected_problems_show():
+def analyze_problems():
+    ids = request.get_json()["problem_ids"]
 
-    connection = sqlite3.connect("project_pilot.db")
-
-    cursor = connection.cursor()
-
-
-
-    ids = []
-
-    print("🔥 ANALYZE FUNCTION EXECUTED")
-
-    data = request.get_json()["problems"]
-
-    for dict in data:
-        ids.append(dict['id'])
-
-
-    cursor.execute("SELECT problem FROM problems WHERE id = 1" )
-
-    problems = cursor.fetchall()
-
-    print(problems)
+    problems_list = db.get_problem_analyze(ids)
 
     return {
-        "message": "Problems received"
+        "message": "Problems received",
+        "problems": problems_list
     }
-
 
 
 @app.route("/analyze")
 def analyze():
-
     return render_template("analyze.html")
 
 
-# =========================
-# OPPORTUNITY
-# =========================
-
-
-
-
-# =========================
-# OPPORTUNITY
-# =========================
-
+# opportunity
 @app.route("/opportunity")
-def oppurtunity():
+def opportunity():
 
     return render_template("opportunity.html")
 
 
-# =========================
-# START APPLICATION
-# =========================
 
+# start application
 if __name__ == "__main__":
 
-    init_db()
+    db.init_db()
 
-    app.run(debug=True)
+    app.run(debug=True, port=2249)
