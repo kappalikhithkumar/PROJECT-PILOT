@@ -328,16 +328,17 @@ projects = [
 (
     26,
     "Digital Notice Board",
-    """This system provides an online platform for users to submit and track complaints. 
-    Users can describe their problem and select the appropriate category. 
-    Administrators can assign complaints to responsible staff members. 
-    The user can check whether a complaint is pending, processing or completed. 
-    The system improves communication and helps organizations handle complaints systematically.""",
+    """The Digital Notice Board provides an online platform for publishing and viewing important
+    announcements and notices. Administrators can create, update and remove notices and organize
+    them according to categories or departments. Users can view the latest notices and access
+    important information through a simple digital interface. The system reduces the need for
+    physical notice boards and makes information easier to share and access.""",
     "Computer Science / Software",
     "Moderate",
     "4 weeks",
     ['HTML/CSS', 'JavaScript', 'Python', 'MySQL']
 ),
+
 (
     27,
     "Library Management System",
@@ -701,4 +702,782 @@ projects = [
     "8 weeks",
     ['Python', 'React', 'JavaScript', 'MySQL']
 ), 
+
+(
+    55,
+    "Real-Time Chat Application",
+    """A multi-user chat application that allows users to communicate instantly
+    through different chat rooms. The system supports real-time messaging,
+    typing indicators, and message history so users can communicate and review
+    previous conversations through a simple interface.""",
+    "Computer Science / Software",
+    "Moderate",
+    "4 weeks",
+    ['JavaScript', 'React', 'HTML/CSS']
+),
+
+(
+    56,
+    "Task Management System (Kanban Clone)",
+    """A task management application that provides boards, lists, and cards
+    for organizing work. Users can create, update, move, and track tasks
+    through different stages of completion. The project demonstrates
+    full-stack CRUD operations and organized task management.""",
+    "Computer Science / Software",
+    "Moderate",
+    "4 weeks",
+    ['JavaScript', 'React', 'MongoDB']
+),
+
+(
+    57,
+    "URL Shortener Service",
+    """A web service that converts long URLs into shorter and easier-to-share
+    links. The system stores generated links and redirects users to the
+    original destination when the shortened URL is accessed. It can also
+    maintain basic information about link usage.""",
+    "Computer Science / Software",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'Django', 'JavaScript']
+),
+
+(
+    58,
+    "Code Collaboration Editor",
+    """A collaborative code editor that allows multiple users to work on the
+    same file in real time. Changes made by one user can be reflected for
+    other users, allowing them to collaborate while writing or reviewing
+    code together.""",
+    "Computer Science / Software",
+    "Moderate",
+    "8 weeks",
+    ['JavaScript', 'React', 'HTML/CSS']
+),
+
+(
+    59,
+    "Distributed Task Scheduler",
+    """A system that distributes and schedules background jobs across multiple
+    processing components. It manages task execution and includes retry and
+    failure-handling logic so that unsuccessful jobs can be handled properly.
+    The project demonstrates distributed task-management concepts.""",
+    "Computer Science / Software",
+    "Hard",
+    "8 weeks",
+    ['Python', 'C/C++', 'JavaScript']
+),
+
+(
+    60,
+    "AI Debate Partner",
+    """An AI-based debate partner that allows users to practice structured
+    debates through an interactive interface. The system understands
+    arguments and generates suitable counterpoints to help users improve
+    reasoning, communication, and debate skills.""",
+    "Artificial Intelligence",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'NLP', 'Generative AI']
+),
+
+(
+    61,
+    "AI-Based Cooking Improviser",
+    """An AI application that suggests creative recipes and cooking ideas
+    based on the ingredients available to the user. The system can process
+    ingredient information and generate suitable recommendations, helping
+    users discover alternative meal combinations.""",
+    "Artificial Intelligence",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'NLP', 'Generative AI', 'Machine Learning']
+),
+
+(
+    62,
+    "Meme Generator with Context Understanding",
+    """An AI-based meme generation system that understands the context of
+    images or text and suggests suitable meme content. It combines image
+    understanding with language processing to produce more relevant and
+    context-aware meme ideas.""",
+    "Artificial Intelligence",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Computer Vision', 'NLP', 'Deep Learning']
+),
+
+(
+    63,
+    "Sign Language to Speech Translator",
+    """A system that recognizes sign-language gestures using a camera and
+    converts the recognized gestures into text or speech. Computer vision
+    and deep learning techniques are used to identify different hand or
+    body gestures and interpret them for communication.""",
+    "Artificial Intelligence",
+    "Hard",
+    "8 weeks",
+    ['Python', 'Computer Vision', 'Deep Learning']
+),
+
+(
+    64,
+    "Procedural Story World Generator",
+    """An AI system that generates fictional story worlds containing
+    characters, locations, relationships, and connected events. Generative
+    AI techniques are used to create structured story environments while
+    maintaining connections between different elements of the story.""",
+    "Artificial Intelligence",
+    "Hard",
+    "12 weeks",
+    ['Python', 'Generative AI', 'NLP', 'Deep Learning']
+),
+
+(
+    65,
+    "AI Doubt-Solving Whiteboard",
+    """An interactive learning tool that allows students to provide questions
+    or handwritten content through a digital whiteboard. The system processes
+    the provided input and uses AI techniques to understand the question and
+    provide suitable explanations or learning assistance.""",
+    "Education",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Computer Vision', 'NLP', 'Generative AI']
+),
+
+(
+    66,
+    "Concept Map Auto-Generator from Textbooks",
+    """A system that analyzes textbook content and identifies important
+    concepts and relationships between them. It automatically organizes the
+    identified concepts into a connected concept map, helping students
+    understand and revise complex study material more easily.""",
+    "Education",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'NLP', 'Generative AI', 'Machine Learning']
+),
+
+(
+    67,
+    "Peer Doubt-Matching Platform",
+    """A platform that connects students who have doubts with other students
+    who have suitable knowledge or skills. The system considers subjects,
+    skills, and user requirements to identify suitable peer matches and
+    make doubt-solving more collaborative.""",
+    "Education",
+    "Moderate",
+    "8 weeks",
+    ['JavaScript', 'React', 'SQLite']
+),
+
+(
+    68,
+    "Auto-Grading System for Subjective Answers",
+    """An automated education system that evaluates subjective student answers
+    and provides an estimated score. Natural language processing and semantic
+    analysis can be used to compare the meaning of student answers with
+    expected answers and identify relevant concepts.""",
+    "Education",
+    "Hard",
+    "8 weeks",
+    ['Python', 'NLP', 'Machine Learning', 'Deep Learning']
+),
+
+(
+    69,
+    "Rural School Offline Learning Kiosk",
+    """An offline learning system designed for schools where reliable internet
+    connectivity may be limited. Learning materials can be stored locally and
+    presented through a simple interface, allowing students to access
+    educational content without continuous internet access.""",
+    "Education",
+    "Hard",
+    "8 weeks",
+    ['Python', 'Django', 'HTML/CSS', 'JavaScript']
+),
+
+(
+    70,
+    "Medication Interaction Checker with Voice Input",
+    """A healthcare application that accepts medication information through
+    text or voice input and checks possible interactions between medicines.
+    The system organizes the entered information and presents possible
+    interaction details in a simple and understandable format.""",
+    "Healthcare",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'NLP', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    71,
+    "Posture Correction Assistant Using Webcam",
+    """A webcam-based application that analyzes a person's body posture and
+    identifies incorrect positioning. Computer vision techniques can be used
+    to track posture-related information and provide feedback that helps
+    users maintain a better sitting or standing position.""",
+    "Healthcare",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Computer Vision', 'Machine Learning']
+),
+
+(
+    72,
+    "Cough Sound Analyzer for Early Illness Detection",
+    """A system that analyzes recorded cough sounds and identifies useful
+    audio patterns. Machine learning and deep learning techniques can be
+    applied to classify cough-related patterns and support preliminary
+    analysis of recorded audio information.""",
+    "Healthcare",
+    "Hard",
+    "8 weeks",
+    ['Python', 'Machine Learning', 'Deep Learning']
+),
+
+(
+    73,
+    "Mental Health Journal with Mood Pattern Detection",
+    """A digital journaling system that allows users to record their thoughts
+    and daily experiences. Natural language processing can analyze journal
+    entries and identify sentiment or mood-related patterns, allowing users
+    to observe changes in their recorded mood over time.""",
+    "Healthcare",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'NLP', 'Machine Learning', 'SQLite']
+),
+
+(
+    74,
+    "Sleep Quality Predictor from Daily Habits",
+    """A system that analyzes daily habits and available sleep-related
+    information to estimate sleep quality. Machine learning techniques can
+    identify relationships between factors such as daily routines and
+    recorded sleep patterns to provide a prediction.""",
+    "Healthcare",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Machine Learning', 'SQLite']
+),
+
+(
+    75,
+    "Subscription Leak Detector",
+    """A financial analysis application that examines spending information
+    to identify recurring subscriptions. It helps users find subscriptions
+    that may be unnecessary, forgotten, or contributing significantly to
+    their recurring expenses.""",
+    "Finance",
+    "Easy",
+    "4 weeks",
+    ['Python', 'SQLite', 'NLP']
+),
+
+(
+    76,
+    "Emotional Spending Pattern Detector",
+    """A system that analyzes transaction information and related text or
+    sentiment information to identify possible emotional spending patterns.
+    It helps users understand recurring spending behavior and recognize
+    relationships between emotional information and financial activity.""",
+    "Finance",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'NLP', 'Machine Learning', 'SQLite']
+),
+
+(
+    77,
+    "Freelancer Income Stability Predictor",
+    """A machine learning system that analyzes historical freelancer income
+    information and estimates income stability. It identifies patterns and
+    variations in earnings so that users can better understand their
+    historical income behavior.""",
+    "Finance",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Machine Learning', 'SQLite']
+),
+
+(
+    78,
+    "Group Trip Expense Optimizer",
+    """A web application that helps groups divide and manage shared trip
+    expenses. It calculates individual contributions, tracks shared costs,
+    and helps users understand how expenses should be settled between
+    different members of the group.""",
+    "Finance",
+    "Easy",
+    "4 weeks",
+    ['JavaScript', 'React', 'SQLite', 'HTML/CSS']
+),
+
+(
+    79,
+    "Invoice Fraud Pattern Detector for Small Businesses",
+    """A system that analyzes business invoices and identifies unusual
+    patterns that may indicate fraudulent activity. Document processing and
+    machine learning techniques can be used to identify suspicious invoice
+    information and highlight records for further review.""",
+    "Finance",
+    "Hard",
+    "8 weeks",
+    ['Python', 'Computer Vision', 'Machine Learning', 'NLP']
+),
+
+(
+    80,
+    "Soil Health Diary with Photo Trends",
+    """A digital soil-health diary that allows users to record observations,
+    soil information, and photographs over time. The system organizes the
+    collected records and can compare photographs and historical observations
+    to identify visible changes in soil conditions.""",
+    "Agriculture",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'Computer Vision', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    81,
+    "Pest Sound Detection Using Acoustic Sensors",
+    """An agriculture monitoring system that analyzes acoustic sensor
+    information to identify sound patterns associated with pests. Machine
+    learning and deep learning techniques can classify recorded sound
+    patterns and support automated pest-related monitoring.""",
+    "Agriculture",
+    "Hard",
+    "8 weeks",
+    ['Python', 'Machine Learning', 'Deep Learning', 'C/C++']
+),
+
+(
+    82,
+    "Livestock Health Monitoring via Behavior Patterns",
+    """A livestock monitoring system that observes animal behavior patterns
+    and identifies unusual changes that may be related to health conditions.
+    Computer vision and machine learning techniques can be used to analyze
+    recorded behavioral information and support monitoring.""",
+    "Agriculture",
+    "Hard",
+    "8 weeks",
+    ['Python', 'Computer Vision', 'Machine Learning', 'Deep Learning']
+),
+
+(
+    83,
+    "Post-Harvest Loss Predictor",
+    """A machine learning system that predicts possible post-harvest losses
+    using crop information and storage conditions. The system can analyze
+    historical agricultural data to identify conditions that may contribute
+    to higher levels of crop loss.""",
+    "Agriculture",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Machine Learning', 'SQLite']
+),
+
+(
+    84,
+    "Neighborhood Noise Pollution Mapper",
+    """A system that collects noise-level measurements from different
+    locations and organizes them along with location information. The data
+    can be displayed visually to identify areas with higher noise pollution
+    and compare noise levels between different neighborhoods.""",
+    "Environment",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'JavaScript', 'HTML/CSS', 'React']
+),
+
+(
+    85,
+    "Urban Heat Island Tracker",
+    """A system that analyzes temperature-related and geographical information
+    to identify urban heat patterns. It helps visualize areas that experience
+    higher temperatures and supports comparison of heat conditions across
+    different parts of a city.""",
+    "Environment",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Computer Vision', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    86,
+    "Wildlife Roadkill Hotspot Predictor",
+    """A machine learning system that analyzes historical wildlife roadkill
+    information and geographical data to identify possible high-risk
+    locations. The system can highlight areas where wildlife roadkill
+    incidents may occur more frequently.""",
+    "Environment",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Machine Learning', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    87,
+    "Bird Species Identifier & Migration Tracker",
+    """A system that identifies bird species using available images or audio
+    information. It can also organize migration-related observations and
+    provide a structured way to track bird species and their movement over
+    different periods.""",
+    "Environment",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Computer Vision', 'Deep Learning', 'Machine Learning']
+),
+
+(
+    88,
+    "Local Business Foot Traffic Predictor",
+    """A machine learning system that predicts expected customer foot traffic
+    for local businesses. Historical business information can be combined
+    with factors such as weather or local events to identify patterns and
+    support business planning.""",
+    "Business",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Machine Learning', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    89,
+    "Competitor Price Monitoring Dashboard",
+    """A business dashboard that collects and organizes competitor pricing
+    information. It presents price changes and comparisons through visual
+    displays so businesses can understand competitor pricing patterns and
+    monitor changes more easily.""",
+    "Business",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'JavaScript', 'HTML/CSS', 'React']
+),
+
+(
+    90,
+    "Startup Idea Validation Simulator",
+    """A system that helps users evaluate startup ideas using structured
+    market-related information and AI assistance. It can provide simulated
+    feedback about possible demand, strengths, weaknesses, and risks to
+    support early-stage idea evaluation.""",
+    "Business",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Generative AI', 'NLP', 'Machine Learning']
+),
+
+(
+    91,
+    "Employee Skill-Gap to Project Matcher",
+    """A system that compares employee skills with the requirements of
+    available projects and recommends suitable matches. It can also identify
+    missing skills so organizations can understand where additional training
+    may be required.""",
+    "Business",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'Machine Learning', 'Flask', 'SQLite']
+),
+
+(
+    92,
+    "Typing Rhythm-Based Identity Verifier",
+    """A cybersecurity system that analyzes a user's typing rhythm and
+    keystroke behavior as an additional identity-verification signal.
+    Machine learning techniques can identify individual typing patterns and
+    compare new activity with previously recorded patterns.""",
+    "Cybersecurity",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'Machine Learning', 'JavaScript']
+),
+
+(
+    93,
+    "Social Media Impersonation Detector",
+    """A system that analyzes social media profile information to identify
+    possible impersonation accounts. It can compare available images and
+    textual information to identify suspicious similarities and patterns
+    that may indicate an impersonated profile.""",
+    "Cybersecurity",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'Computer Vision', 'NLP', 'Machine Learning']
+),
+
+(
+    94,
+    "QR Code Safety Scanner",
+    """A security application that scans QR codes and examines their linked
+    destinations before allowing users to open them. The system helps
+    identify potentially unsafe links and provides a simple safety result
+    to the user.""",
+    "Cybersecurity",
+    "Easy",
+    "4 weeks",
+    ['Python', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    95,
+    "Smart Home Device Vulnerability Scanner",
+    """A cybersecurity tool that examines connected smart-home devices for
+    possible security weaknesses. The system can collect device information,
+    identify potentially unsafe configurations, and present security-related
+    findings to the user.""",
+    "Cybersecurity",
+    "Moderate",
+    "8 weeks",
+    ['Python', 'C/C++', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    96,
+    "Smart Plant Communication Collar",
+    """A smart monitoring system that collects plant-related information
+    through connected sensors and communicates the collected data to an
+    application. Users can monitor plant conditions remotely and observe
+    changes in the recorded information.""",
+    "IoT",
+    "Moderate",
+    "4 weeks",
+    ['C/C++', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    97,
+    "Gesture-Controlled Appliance Hub",
+    """A smart appliance-control system that allows users to operate connected
+    devices using recognized hand gestures. The system processes gesture
+    information and maps recognized actions to appliances such as lights or
+    fans for hands-free control.""",
+    "IoT",
+    "Moderate",
+    "8 weeks",
+    ['C/C++', 'Machine Learning', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    98,
+    "IoT-Based Classroom CO2 & Air Quality Alert System",
+    """A classroom monitoring system that measures CO2 and air-quality
+    conditions through connected sensors. The system displays collected
+    readings through a dashboard and can generate alerts when measurements
+    cross configured limits.""",
+    "IoT",
+    "Moderate",
+    "4 weeks",
+    ['C/C++', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    99,
+    "Smart Shelf for Inventory Weight Tracking",
+    """A smart inventory system that monitors the weight of items placed on
+    a shelf. The collected information can be stored and displayed digitally
+    to help users track available stock and identify changes in inventory
+    levels.""",
+    "IoT",
+    "Moderate",
+    "8 weeks",
+    ['C/C++', 'JavaScript', 'HTML/CSS', 'SQLite']
+),
+
+(
+    100,
+    "Smart Mailbox Notifier",
+    """A smart mailbox system that detects when mail or another item is placed
+    inside the mailbox. After detecting the event, the system can notify the
+    user so they know that new mail has arrived without manually checking
+    the mailbox.""",
+    "IoT",
+    "Easy",
+    "2 weeks",
+    ['C/C++', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    101,
+    "Adaptive Study Planner",
+    """This system creates personalized study schedules based on subjects, available study
+    time and upcoming examinations. Students can update their progress and the system can
+    adjust the remaining study plan to help them complete important topics on time.""",
+    "Education",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'JavaScript', 'React', 'SQLite']
+),
+
+(
+    102,
+    "Digital Assignment Submission and Review System",
+    """This platform allows students to submit assignments digitally and enables teachers to
+    review submissions and provide marks or feedback. The system maintains submission dates,
+    assignment records and feedback history in an organized manner.""",
+    "Education",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'HTML/CSS', 'JavaScript', 'MySQL']
+),
+
+(
+    103,
+    "Student Attendance Analytics System",
+    """This application records student attendance and provides analytical summaries for
+    individual students and classes. Teachers can identify attendance trends and generate
+    reports for students who may require additional attention.""",
+    "Education",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'JavaScript', 'React', 'MySQL']
+),
+
+(
+    104,
+    "Interactive Educational Quiz Platform",
+    """This web application provides subject-wise quizzes with multiple question types and
+    instant result generation. Teachers can create question sets while students can attempt
+    quizzes and review their performance history.""",
+    "Education",
+    "Easy",
+    "4 weeks",
+    ['HTML/CSS', 'JavaScript', 'Python', 'SQLite']
+),
+
+(
+    105,
+    "Digital Student Portfolio Builder",
+    """This platform helps students create and maintain digital portfolios containing projects,
+    achievements, certifications and technical skills. Students can organize their information
+    and present their academic work through a structured web interface.""",
+    "Education",
+    "Easy",
+    "4 weeks",
+    ['HTML/CSS', 'JavaScript', 'React', 'SQLite']
+),
+
+(
+    106,
+    "Smart Electricity Usage Monitor",
+    """This IoT system monitors electricity consumption from connected appliances and presents
+    usage information through a dashboard. Users can observe consumption patterns and receive
+    alerts when electricity usage crosses a configured limit.""",
+    "IoT",
+    "Moderate",
+    "8 weeks",
+    ['C/C++', 'Python', 'JavaScript', 'React']
+),
+
+(
+    107,
+    "Smart Parking Space Availability System",
+    """This system uses sensors to identify whether parking spaces are occupied or available.
+    The collected information is displayed through an application so users can check parking
+    availability without manually searching for empty spaces.""",
+    "IoT",
+    "Moderate",
+    "8 weeks",
+    ['C/C++', 'Python', 'JavaScript', 'React']
+),
+
+(
+    108,
+    "IoT-Based Smart Water Tank Controller",
+    """This system monitors the water level inside a storage tank and automatically controls
+    the water pump according to configured levels. A dashboard can display the current water
+    level and pump status for easier monitoring.""",
+    "IoT",
+    "Moderate",
+    "4 weeks",
+    ['C/C++', 'Python', 'JavaScript', 'HTML/CSS']
+),
+
+(
+    109,
+    "Smart Refrigerator Temperature Monitor",
+    """This IoT application monitors refrigerator temperature and records readings over time.
+    Users can view temperature history and receive alerts when the temperature moves outside
+    the configured safe range.""",
+    "IoT",
+    "Moderate",
+    "4 weeks",
+    ['C/C++', 'Python', 'JavaScript', 'SQLite']
+),
+
+(
+    110,
+    "IoT-Based Room Occupancy Monitor",
+    """This system detects room occupancy using connected sensors and displays the current
+    occupancy status through a web dashboard. Historical information can also be maintained
+    to analyze room usage patterns.""",
+    "IoT",
+    "Moderate",
+    "4 weeks",
+    ['C/C++', 'Python', 'JavaScript', 'React']
+),
+
+(
+    111,
+    "Personal Budget Planning Assistant",
+    """This application helps users create monthly budgets by recording expected income and
+    planned expenses. It compares planned and actual spending and provides summaries to help
+    users manage their money more effectively.""",
+    "Finance",
+    "Easy",
+    "4 weeks",
+    ['Python', 'JavaScript', 'SQLite', 'HTML/CSS']
+),
+
+(
+    112,
+    "Loan Repayment Planning System",
+    """This system helps users organize loan information and understand their repayment schedule.
+    Users can enter loan amount, interest information and repayment details to view installments
+    and remaining balances.""",
+    "Finance",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'JavaScript', 'React', 'SQLite']
+),
+
+(
+    113,
+    "Savings Goal Tracking Application",
+    """This application allows users to create financial savings goals and track their progress
+    over time. Users can record contributions and view how much remains to reach each selected
+    savings target.""",
+    "Finance",
+    "Easy",
+    "2 weeks",
+    ['Python', 'JavaScript', 'SQLite']
+),
+
+(
+    114,
+    "Bill Payment Reminder System",
+    """This system helps users maintain a list of recurring bills and their payment deadlines.
+    It provides reminders for upcoming payments and stores payment history so users can keep
+    track of regular financial commitments.""",
+    "Finance",
+    "Easy",
+    "2 weeks",
+    ['Python', 'JavaScript', 'SQLite', 'HTML/CSS']
+),
+
+(
+    115,
+    "Personal Financial Report Generator",
+    """This application collects income and expense records and generates structured financial
+    reports for selected time periods. Charts and summaries help users understand spending,
+    income distribution and overall financial activity.""",
+    "Finance",
+    "Moderate",
+    "4 weeks",
+    ['Python', 'React', 'JavaScript', 'SQLite']
+),
 ]
