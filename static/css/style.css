@@ -186,9 +186,13 @@ button { font: inherit; }
 
 .quote {
     margin: 17px 0 0;
-    color: #536484;
-    font-size: 13px;
+    color: #8ab9ff;
+    font-size: 28px;
     font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 1.5;
+    text-shadow: 0 0 18px rgba(138, 185, 255, 0.7), 0 0 30px rgba(138, 185, 255, 0.35);
 }
 
 .hero-stats { display: flex; gap: clamp(24px, 4vw, 53px); margin-top: 38px; }

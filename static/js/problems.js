@@ -164,6 +164,16 @@ function addCheckboxListeners() {
 
         checkbox.addEventListener("change", () => {
 
+            
+            const selectedCountNow =
+                problems.filter(problem => problem.selected).length;
+
+            if (checkbox.checked && selectedCountNow >= 3) {
+                checkbox.checked = false;
+                alert("You can select up to 3 problems at a time.");
+                return;
+            }
+
             const id =
                 Number(checkbox.dataset.id);
 
@@ -252,6 +262,11 @@ analyzeButton.addEventListener("click", () => {
 
     if (selectedProblems.length === 0) {
         alert("Please select at least one problem.");
+        return;
+    }
+
+    if (selectedProblems.length > 3) {
+        alert("You can select up to 3 problems at a time.");
         return;
     }
 

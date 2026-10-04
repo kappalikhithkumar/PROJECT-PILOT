@@ -31,10 +31,8 @@
         </nav>
 
         <div class="nav-actions">
-            <button class="notification-button" type="button" aria-label="Notifications">♧</button>
-            <span class="user-avatar" aria-hidden="true">G</span>
-            <span class="user-label">Guest</span>
-            <span class="user-caret" aria-hidden="true">⌄</span>
+            <span class="user-avatar" id="top-user-avatar" aria-hidden="true">G</span>
+            <span class="user-label" id="top-user-name">Guest</span>
         </div>
 
     </header>
@@ -48,15 +46,15 @@
 
             <h1>Create Your</h1>
 
-            <p>
-                Tell PROJECT PILOT about your skills, team and project preferences.
+            <p class="lead">
+                Tell <strong>PROJECT PILOT</strong> about your skills, team, and project preferences.
                 We'll use this information to find suitable projects.
             </p>
 
             <ul class="profile-benefits">
-                <li><span aria-hidden="true">◎</span><span>Personalized<br>project suggestions</span></li>
-                <li><span aria-hidden="true">♧</span><span>Better collaboration<br>opportunities</span></li>
-                <li><span aria-hidden="true">↗</span><span>Turn your skills<br>into real projects</span></li>
+                <li><span aria-hidden="true">◎</span><span class="benefit-text">Personalized<br>project suggestions</span></li>
+                <li><span aria-hidden="true">♧</span><span class="benefit-text">Better collaboration<br>opportunities</span></li>
+                <li><span aria-hidden="true">↗</span><span class="benefit-text">Turn your skills<br>into real projects</span></li>
             </ul>
 
         </section>
@@ -133,9 +131,10 @@
 
 
                 <div class="skill-search-row">
-                    <input id="skill-search" type="search" placeholder="Search and add skills (e.g. Python, Java, React)">
+                    <input id="skill-search" type="search" placeholder="Search skills (e.g. Python, Java, React)">
                     <button id="add-skill-button" type="button" class="add-skill-button"><span aria-hidden="true">＋</span> Add</button>
                 </div>
+                <div class="skill-empty-state" id="skill-empty-state" hidden>No matching skills found.</div>
                 <div class="custom-skill-list" id="custom-skill-list" aria-live="polite"></div>
 
 
@@ -459,7 +458,7 @@
             <!-- STEP 4 — DOMAIN -->
             <!-- ================================================= -->
 
-            <section class="step" data-step="3">
+            <section class="step" data-step="4">
 
                 <div class="step-heading">
 
@@ -537,7 +536,7 @@
             <!-- STEP 5 — DIFFICULTY -->
             <!-- ================================================= -->
 
-            <section class="step" data-step="3">
+            <section class="step" data-step="5">
 
                 <div class="step-heading">
 
@@ -569,9 +568,9 @@
 
                     <label class="large-option">
 
-                        <input type="radio" name="difficulty" value="Medium">
+                        <input type="radio" name="difficulty" value="Moderate">
 
-                        <span>Medium</span>
+                        <span>Moderate</span>
 
                         <small>Balanced challenge</small>
 
@@ -580,9 +579,9 @@
 
                     <label class="large-option">
 
-                        <input type="radio" name="difficulty" value="Hard">
+                        <input type="radio" name="difficulty" value="Difficult">
 
-                        <span>Hard</span>
+                        <span>Difficult</span>
 
                         <small>Advanced challenge</small>
 
@@ -594,11 +593,6 @@
 
 
             <!-- NAVIGATION -->
-
-            <label class="terms-row">
-                <input id="terms-checkbox" type="checkbox">
-                <span>I agree to the <a href="#terms">Terms &amp; Conditions</a> and <a href="#privacy">Privacy Policy</a>.</span>
-            </label>
 
             <div class="form-navigation">
 

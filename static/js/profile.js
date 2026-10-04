@@ -1,6 +1,6 @@
 let currentStep = 1;
 
-const totalSteps = 3;
+const totalSteps = 5;
 
 const steps = document.querySelectorAll(".step");
 
@@ -59,7 +59,7 @@ function showStep(stepNumber) {
 
     } else {
 
-        nextButton.textContent = "Continue →";
+        nextButton.textContent = "Next →";
 
     }
 
@@ -78,20 +78,14 @@ function validateStep() {
         );
 
 
-    /* STEP 1 — SKILLS */
-
     if (currentStep === 1) {
 
         const nameInput = document.getElementById("profile-name");
 
         if (!nameInput.value.trim()) {
-
             nameInput.focus();
-
             alert("Please enter your user name.");
-
             return false;
-
         }
 
         const selectedSkills =
@@ -99,40 +93,45 @@ function validateStep() {
                 'input[name="skills"]:checked'
             );
 
-
         if (selectedSkills.length === 0) {
-
             alert("Please select at least one skill.");
-
             return false;
-
         }
 
+        return true;
     }
 
-
-    /* TEAM SIZE, DURATION, DOMAIN AND DIFFICULTY */
-
-    if (currentStep > 1) {
-
-        const requiredGroups = currentStep === 2
-            ? ["team_size"]
-            : ["duration", "domain", "difficulty"];
-
-        for (const groupName of requiredGroups) {
-            if (!document.querySelector(`input[name="${groupName}"]:checked`)) {
-                alert("Please complete each project preference before continuing.");
-                return false;
-            }
+    if (currentStep === 2) {
+        if (!document.querySelector('input[name="team_size"]:checked')) {
+            alert("Please select your team size.");
+            return false;
         }
-
+        return true;
     }
 
-    if (currentStep === totalSteps && !document.getElementById("terms-checkbox").checked) {
-        alert("Please agree to the terms before submitting your profile.");
-        return false;
+    if (currentStep === 3) {
+        if (!document.querySelector('input[name="duration"]:checked')) {
+            alert("Please select your available duration.");
+            return false;
+        }
+        return true;
     }
 
+    if (currentStep === 4) {
+        if (!document.querySelector('input[name="domain"]:checked')) {
+            alert("Please choose your preferred domain.");
+            return false;
+        }
+        return true;
+    }
+
+    if (currentStep === 5) {
+        if (!document.querySelector('input[name="difficulty"]:checked')) {
+            alert("Please select your preferred difficulty level.");
+            return false;
+        }
+        return true;
+    }
 
     return true;
 
@@ -252,25 +251,29 @@ async function submitProfile() {
                 "Content-Type": "application/json"
             },
 
-            body: JSON.stringify(profileData)
+            body: JSON.stringify({
+                ...profileData,
+                username: document.getElementById("profile-name").value.trim()
+            })
 
         });
 
-
         const result = await response.json();
-
 
         console.log("Flask response:", result);
 
-
         if (response.ok) {
-
-            alert("Profile submitted successfully!");
-
+            const params = new URLSearchParams({
+                username: document.getElementById("profile-name").value.trim(),
+                skills: selectedSkills.join(","),
+                team_size: teamSize,
+                duration: duration,
+                domain: domain,
+                difficulty: difficulty
+            });
+            window.location.href = `/recommendations?${params.toString()}`;
         } else {
-
             alert("Something went wrong while submitting your profile.");
-
         }
 
     } catch (error) {
@@ -295,62 +298,68 @@ showStep(currentStep);
 const skillSearch = document.getElementById("skill-search");
 const addSkillButton = document.getElementById("add-skill-button");
 const customSkillList = document.getElementById("custom-skill-list");
+const skillEmptyState = document.getElementById("skill-empty-state");
+const profileNameInput = document.getElementById("profile-name");
+const topUserName = document.getElementById("top-user-name");
+const topUserAvatar = document.getElementById("top-user-avatar");
+
+function updateTopUserDisplay() {
+    const name = profileNameInput.value.trim();
+    const firstLetter = name ? name.charAt(0).toUpperCase() : "G";
+
+    topUserName.textContent = name || "Guest";
+    topUserAvatar.textContent = firstLetter;
+}
+
+profileNameInput.addEventListener("input", updateTopUserDisplay);
+updateTopUserDisplay();
 
 function filterSkills() {
     const query = skillSearch.value.trim().toLowerCase();
+    const skillOptions = [...document.querySelectorAll(".skill-group .option")];
+    let matchCount = 0;
 
-    document.querySelectorAll(".skill-group .option").forEach(option => {
-        option.hidden = query !== "" && !option.textContent.toLowerCase().includes(query);
+    skillOptions.forEach(option => {
+        const optionText = option.textContent.toLowerCase();
+        const matches = query === "" || optionText.includes(query);
+        option.hidden = !matches;
+
+        if (matches) {
+            matchCount++;
+        }
     });
+
+    const hasNoMatches = query !== "" && matchCount === 0;
+    skillEmptyState.hidden = !hasNoMatches;
+    addSkillButton.disabled = query === "" || hasNoMatches;
+
+    if (customSkillList) {
+        customSkillList.innerHTML = "";
+    }
 }
 
-function addCustomSkill() {
-    const skillName = skillSearch.value.trim();
-    if (!skillName) return;
-
-    const existingSkill = [...document.querySelectorAll('input[name="skills"]')]
-        .find(input => input.value.toLowerCase() === skillName.toLowerCase());
-
-    if (existingSkill) {
-        existingSkill.checked = true;
-    } else {
-        const item = document.createElement("div");
-        item.className = "custom-skill-item";
-
-        const label = document.createElement("label");
-        label.className = "option";
-
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.name = "skills";
-        checkbox.value = skillName;
-        checkbox.checked = true;
-
-        const text = document.createElement("span");
-        text.textContent = skillName;
-
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "remove-skill-button";
-        removeButton.setAttribute("aria-label", `Remove ${skillName}`);
-        removeButton.textContent = "×";
-        removeButton.addEventListener("click", () => item.remove());
-
-        label.append(checkbox, text);
-        item.append(label, removeButton);
-        customSkillList.append(item);
+function handleSkillSearchSubmit() {
+    const query = skillSearch.value.trim();
+    if (!query) {
+        return;
     }
 
-    skillSearch.value = "";
-    filterSkills();
+    const matchingInput = [...document.querySelectorAll('.skill-group .option input')]
+        .find(input => input.value.toLowerCase() === query.toLowerCase() || input.closest('.option').textContent.toLowerCase().includes(query.toLowerCase()));
+
+    if (matchingInput) {
+        matchingInput.checked = true;
+        skillSearch.value = "";
+        filterSkills();
+    }
 }
 
 skillSearch.addEventListener("input", filterSkills);
-addSkillButton.addEventListener("click", addCustomSkill);
+addSkillButton.addEventListener("click", handleSkillSearchSubmit);
 skillSearch.addEventListener("keydown", event => {
     if (event.key === "Enter") {
         event.preventDefault();
-        addCustomSkill();
+        handleSkillSearchSubmit();
     }
 });
 

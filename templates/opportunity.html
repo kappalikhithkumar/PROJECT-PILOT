@@ -1,359 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PROJECT PILOT — Project Opportunity</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/opportunity.css') }}">
+    <meta name="theme-color" content="#dbe4ff">
+    <title>PROJECT PILOT — Project Opportunities</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/opportunity.css') }}">
 </head>
-
-<body>
-
-    <header class="navbar">
-
-        <a href="/" class="logo">
-            PROJECT <span>PILOT</span>
-        </a>
-
-        <a href="/analyze" class="back-link">
-            ← Analysis
-        </a>
-
-    </header>
-
-
-    <main class="opportunity-container">
-
-
-        <!-- HEADER -->
-
-        <section class="page-header">
-
-            <p class="eyebrow">
-                PROJECT OPPORTUNITY
-            </p>
-
-            <h1>
-                Turn the problem into a project.
-            </h1>
-
-            <p>
-                Here's one possible software solution based on the
-                problem you discovered.
-            </p>
-
-        </section>
-
-
-        <!-- PROJECT HERO -->
-
-        <section class="project-hero">
-
-            <p class="project-label">
-                RECOMMENDED PROJECT
-            </p>
-
-            <h2>
-                Smart Canteen
-                Pre-Ordering System
-            </h2>
-
-            <p>
-                A software system that allows students to browse
-                available food, place orders before reaching the
-                canteen, and track their order status.
-            </p>
-
-        </section>
-
-
-        <!-- PROJECT DETAILS -->
-
-        <section class="details-section">
-
-            <div class="section-label">
-                <span>01</span>
-
-                <div>
-                    <h2>Project details</h2>
-                    <p>What you'll potentially build.</p>
-                </div>
-            </div>
-
-
-            <div class="details-grid">
-
-
-                <div class="detail-card">
-
-                    <span>DIFFICULTY</span>
-
-                    <strong>
-                        Medium
-                    </strong>
-
-                </div>
-
-
-                <div class="detail-card">
-
-                    <span>ESTIMATED TIME</span>
-
-                    <strong>
-                        4–8 Weeks
-                    </strong>
-
-                </div>
-
-
-                <div class="detail-card">
-
-                    <span>DOMAIN</span>
-
-                    <strong>
-                        Campus Services
-                    </strong>
-
-                </div>
-
-
-                <div class="detail-card">
-
-                    <span>TEAM</span>
-
-                    <strong>
-                        2–4 Members
-                    </strong>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- WHY IT MATTERS -->
-
-        <section class="content-section">
-
-            <div class="section-label">
-                <span>02</span>
-
-                <div>
-                    <h2>Why this problem matters</h2>
-                </div>
-            </div>
-
-
-            <div class="content-card">
-
-                <p>
-                    Long queues during peak hours waste students'
-                    time and make it difficult for canteen staff
-                    to handle large numbers of orders efficiently.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- USERS -->
-
-        <section class="content-section">
-
-            <div class="section-label">
-                <span>03</span>
-
-                <div>
-                    <h2>Who could use it?</h2>
-                </div>
-            </div>
-
-
-            <div class="tag-card">
-
-                <span>Students</span>
-                <span>Canteen Staff</span>
-
-            </div>
-
-        </section>
-
-
-        <!-- FEATURES -->
-
-        <section class="content-section">
-
-            <div class="section-label">
-                <span>04</span>
-
-                <div>
-                    <h2>Possible features</h2>
-                    <p>Features the project could include.</p>
-                </div>
-            </div>
-
-
-            <div class="feature-list">
-
-                <div class="feature-item">
-
-                    <strong>
-                        01
-                    </strong>
-
-                    <div>
-                        <h3>Digital Menu</h3>
-
-                        <p>
-                            Students can view available food
-                            items and prices.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="feature-item">
-
-                    <strong>
-                        02
-                    </strong>
-
-                    <div>
-                        <h3>Pre-Ordering</h3>
-
-                        <p>
-                            Students can place an order before
-                            reaching the canteen.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="feature-item">
-
-                    <strong>
-                        03
-                    </strong>
-
-                    <div>
-                        <h3>Order Tracking</h3>
-
-                        <p>
-                            Students can check whether their
-                            order is being prepared or is ready.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="feature-item">
-
-                    <strong>
-                        04
-                    </strong>
-
-                    <div>
-                        <h3>Order Management</h3>
-
-                        <p>
-                            Canteen staff can view and manage
-                            incoming orders.
-                        </p>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- TECHNOLOGIES -->
-
-        <section class="content-section">
-
-            <div class="section-label">
-                <span>05</span>
-
-                <div>
-                    <h2>Possible technologies</h2>
-                </div>
-            </div>
-
-
-            <div class="tag-card">
-
-                <span>HTML / CSS</span>
-                <span>JavaScript</span>
-                <span>Flask</span>
-                <span>Python</span>
-                <span>SQLite</span>
-
-            </div>
-
-        </section>
-
-
-        <!-- SKILLS -->
-
-        <section class="content-section">
-
-            <div class="section-label">
-                <span>06</span>
-
-                <div>
-                    <h2>Required skills</h2>
-                </div>
-            </div>
-
-
-            <div class="tag-card">
-
-                <span>Python</span>
-                <span>Flask</span>
-                <span>HTML / CSS</span>
-                <span>JavaScript</span>
-                <span>SQLite</span>
-
-            </div>
-
-        </section>
-
-
-        <!-- FINAL ACTION -->
-
-        <section class="final-section">
-
-            <h2>
-                Have a project in mind?
-            </h2>
-
-            <p>
-                You can compare this opportunity with your profile
-                and see whether it fits your skills and available time.
-            </p>
-
-            <a href="/profile" class="primary-btn">
-                Check Against My Profile →
+<body class="opportunity-page">
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="logo" href="{{ url_for('home') }}" aria-label="Project Pilot home">
+                <span class="logo-mark" aria-hidden="true">🚀</span>
+                <span class="logo-project">PROJECT</span>
+                <span class="logo-pilot">PILOT</span>
             </a>
 
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('home') }}#about">About</a>
+                <a href="{{ url_for('home') }}#how-it-works">How it Works</a>
+                <a href="{{ url_for('home') }}#resources">Resources</a>
+            </div>
+
+            <div class="navbar-actions">
+                <a class="journal-link" href="{{ url_for('analyze') }}">AI Analysis</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="opportunity-main">
+        <section class="opportunity-hero">
+            <div class="opportunity-hero-inner">
+                <div class="opportunity-copy">
+                    <p class="eyebrow"><span></span> Project opportunities</p>
+                    <h1>Turn the problem<br>into a project.</h1>
+                    <p>Explore software project opportunities inspired by the problem you discovered.</p>
+                </div>
+                <div class="hero-badge">
+                    <span>AI insight</span>
+                    <strong>2 promising directions</strong>
+                </div>
+            </div>
         </section>
 
+        <section class="opportunity-shell">
+            <section class="problem-section panel-block">
+                <div class="section-label">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h2>Problem discovered</h2>
+                        <p>The problem that inspired these opportunities.</p>
+                    </div>
+                </div>
 
+                <div id="source-problem" class="problem-card"></div>
+            </section>
+
+            <section class="projects-section panel-block">
+                <div class="section-label">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h2 id="projects-heading">Project opportunities</h2>
+                        <p>Possible software projects based on this problem.</p>
+                    </div>
+                </div>
+
+                <div class="project-layout">
+                    <div id="project-list" class="project-list"></div>
+                    <div id="project-details" class="project-details hidden"></div>
+                </div>
+            </section>
+        </section>
     </main>
 
-
     <script src="{{ url_for('static', filename='js/opportunity.js') }}"></script>
-
 </body>
-
 </html>
