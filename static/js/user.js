@@ -1,6 +1,7 @@
 const usernameStorageKey = "projectPilotUsername";
 const usernameInput = document.getElementById("profile-name");
 const userLabels = document.querySelectorAll(".user-label");
+const userAvatars = document.querySelectorAll(".user-avatar");
 
 function setUsername(value) {
     const username = value.trim().slice(0, 32);
@@ -14,6 +15,10 @@ function setUsername(value) {
     userLabels.forEach(label => {
         label.textContent = username || "Guest";
         label.title = username || "Guest";
+    });
+
+    userAvatars.forEach(avatar => {
+        avatar.textContent = username ? username.charAt(0).toUpperCase() : "G";
     });
 }
 

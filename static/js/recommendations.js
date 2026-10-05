@@ -3,8 +3,9 @@ const batchPanels = document.querySelectorAll('.batch-panel');
 const shuffleBtn = document.getElementById('shuffle-btn');
 const topProjects = document.getElementById('top-projects');
 const recommendationData = document.getElementById('recommendation-data');
+const detailsDialog = document.getElementById('project-details-dialog');
+const detailsContent = document.getElementById('project-details-content');
 const projects = recommendationData ? JSON.parse(recommendationData.textContent) : [];
-const likedProjectIds = new Set();
 let recommendationOffset = 0;
 
 function setActiveBatch(targetIndex) {
@@ -68,12 +69,13 @@ function createProjectCard(project) {
     });
     card.append(skillTags);
 
-    const likeButton = document.createElement('button');
-    likeButton.className = 'like-btn';
-    likeButton.type = 'button';
-    likeButton.dataset.id = project.id;
-    card.append(likeButton);
-    updateLikeButton(likeButton, likedProjectIds.has(String(project.id)));
+    const detailsButton = document.createElement('button');
+    detailsButton.className = 'details-btn';
+    detailsButton.type = 'button';
+    detailsButton.dataset.id = project.id;
+    detailsButton.setAttribute('aria-haspopup', 'dialog');
+    detailsButton.textContent = 'View details';
+    card.append(detailsButton);
 
     return card;
 }
@@ -98,51 +100,84 @@ if (shuffleBtn && topProjects && projects.length > 0) {
     });
 }
 
-function updateLikeButton(button, isLiked) {
-    button.textContent = isLiked ? '✓ Liked' : '♡ Like this project';
-    button.classList.toggle('liked', isLiked);
-    button.setAttribute('aria-pressed', String(isLiked));
-}
-
 document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
-    const button = event.target.closest('.like-btn');
-    if (!button) return;
+    const button = event.target.closest('.details-btn');
+    if (!button || !detailsDialog || !detailsContent) return;
 
-    const card = button.closest('.project-card');
-    if (!card) return;
+    const project = projects.find((item) => String(item.id) === button.dataset.id);
+    if (!project) return;
 
-    const projectId = String(button.dataset.id || card.dataset.id);
-    if (likedProjectIds.has(projectId)) {
-        likedProjectIds.delete(projectId);
-    } else {
-        likedProjectIds.add(projectId);
-    }
-
-    document.querySelectorAll('.like-btn').forEach((likeButton) => {
-        const buttonProjectId = String(likeButton.dataset.id || likeButton.closest('.project-card')?.dataset.id);
-        if (buttonProjectId === projectId) {
-            updateLikeButton(likeButton, likedProjectIds.has(projectId));
-        }
-    });
-
-    const isLiked = likedProjectIds.has(projectId);
-    const title = card.querySelector('h3')?.textContent || 'This project';
-
-    const toast = document.createElement('div');
-    toast.className = 'toast';
-    toast.textContent = isLiked
-        ? `${title} added to your favorites.`
-        : `${title} removed from your favorites.`;
-    document.body.appendChild(toast);
-
-    requestAnimationFrame(() => toast.classList.add('show'));
-
-    setTimeout(() => {
-        toast.classList.remove('show');
-        setTimeout(() => toast.remove(), 300);
-    }, 1800);
+    showProjectDetails(project);
 });
+
+function showProjectDetails(project) {
+    detailsContent.replaceChildren();
+
+    const title = createTextElement('h2', '', project.title);
+    title.id = 'details-title';
+    detailsContent.append(
+        title,
+        createTextElement('p', 'details-description', project.description)
+    );
+
+    const facts = document.createElement('div');
+    facts.className = 'details-facts';
+    [
+        ['Time', `${project.duration} weeks`],
+        ['Team size', project.team_size],
+        ['Difficulty', project.difficulty],
+        ['Domain', project.domain]
+    ].forEach(([label, value]) => {
+        const fact = document.createElement('div');
+        fact.className = 'details-fact';
+        fact.append(
+            createTextElement('span', 'details-fact-label', label),
+            createTextElement('strong', '', value)
+        );
+        facts.append(fact);
+    });
+    detailsContent.append(facts);
+
+    const skillsSection = document.createElement('section');
+    skillsSection.className = 'details-section';
+    skillsSection.append(createTextElement('h3', '', 'Skills you will use'));
+    const skills = document.createElement('div');
+    skills.className = 'tag-row details-skill-tags';
+    project.skills.forEach((skill) => {
+        skills.append(createTextElement('span', '', skill));
+    });
+    skillsSection.append(skills);
+    detailsContent.append(skillsSection);
+
+    const stepsSection = document.createElement('section');
+    stepsSection.className = 'details-section';
+    stepsSection.append(createTextElement('h3', '', 'How to build it'));
+    const steps = document.createElement('ol');
+    steps.className = 'implementation-steps';
+    const implementationSteps = project.implementation_steps || [
+        `Define the users, their needs, and the key features for ${project.title}.`,
+        `Plan the screens, data, and system components using ${project.skills.slice(0, 3).join(', ')}.`,
+        `Build a small working version that addresses the problem: ${project.description}`,
+        'Test the main user flows, fix issues, and refine the experience using feedback.',
+        'Deploy the finished project and document how to run and maintain it.'
+    ];
+    implementationSteps.forEach((step) => {
+        steps.append(createTextElement('li', '', step));
+    });
+    stepsSection.append(steps);
+    detailsContent.append(stepsSection);
+
+    detailsDialog.showModal();
+}
+
+const closeDetailsButton = document.querySelector('.details-close');
+if (detailsDialog && closeDetailsButton) {
+    closeDetailsButton.addEventListener('click', () => detailsDialog.close());
+    detailsDialog.addEventListener('click', (event) => {
+        if (event.target === detailsDialog) detailsDialog.close();
+    });
+}
 
 const initialBatch = 0;
 if (optionButtons.length) {
