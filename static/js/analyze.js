@@ -1,125 +1,87 @@
-const selectedProblems =
-    JSON.parse(sessionStorage.getItem("selectedProblems")) || [];
 
-const analysisResults =
+// ================================================
+// PROJECT PILOT - REAL AI ANALYSIS
+// ================================================
+
+// Get actual analysis results from Flask response
+let analysisData = [];
+
+try {
+    analysisData = JSON.parse(
+        sessionStorage.getItem("analysisResults") || "[]"
+    );
+} catch (error) {
+    console.error("Could not read analysis results:", error);
+}
+
+const analysisResultsContainer =
     document.getElementById("analysis-results");
 
 
-// ------------------------------------
-// DUMMY AI DATA
-// ------------------------------------
+// ================================================
+// SAFE HTML OUTPUT
+// ================================================
 
-const dummyAnalysis = {
-
-    problem_summary:
-        "During lunch hours, a large number of students arrive at the college canteen at the same time. Manual ordering and limited service capacity create long waiting times.",
-
-    affected_users: [
-        "Students",
-        "Canteen Staff"
-    ],
-
-    relevance: "High",
-
-    frequency: "Daily",
-
-    impact: "High",
-
-    software_feasibility: "High",
-
-    project_potential: "High",
-
-    possible_causes: [
-        "Manual food ordering",
-        "High demand during lunch",
-        "Limited service counters"
-    ],
-
-    possible_solutions: [
-        "Allow students to pre-order food",
-        "Provide digital order tracking",
-        "Reduce physical queues"
-    ],
-
-    project_opportunities: [
-        {
-            title:
-                "Smart Canteen Pre-Ordering System",
-
-            description:
-                "A software system that allows students to browse available food, place orders before reaching the canteen, and track their order status."
-        },
-
-        {
-            title:
-                "Campus Food Queue Management",
-
-            description:
-                "A system that helps students check queue conditions and manage their canteen visits more efficiently."
-        }
-    ]
-
-};
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
 
 
-// ------------------------------------
+// ================================================
 // CREATE TAGS
-// ------------------------------------
+// ================================================
 
-function createTags(items) {
-
+function createTags(items = []) {
     return items
-        .map(item => `<span>${item}</span>`)
+        .map(item => `<span>${escapeHTML(item)}</span>`)
         .join("");
-
 }
 
 
-// ------------------------------------
+// ================================================
 // CREATE LIST
-// ------------------------------------
+// ================================================
 
-function createList(items) {
-
+function createList(items = []) {
     return items
-        .map(item => `<li>${item}</li>`)
+        .map(item => `<li>${escapeHTML(item)}</li>`)
         .join("");
-
 }
 
 
-// ------------------------------------
-// CREATE OPPORTUNITY SECTION
-// ------------------------------------
+// ================================================
+// PROJECT IDEAS
+// ================================================
 
-function createOpportunitySection(analysis) {
+function createOpportunitySection(analysis, problemId) {
+
+    const opportunities = analysis.project_opportunities || [];
 
     if (
         analysis.project_potential === "Low" ||
-        analysis.project_opportunities.length === 0
+        opportunities.length === 0
     ) {
-
         return `
             <div class="no-opportunity">
-
                 <strong>
-                    No strong software project opportunity identified.
+                    No strong software project idea identified.
                 </strong>
 
                 <p>
                     This problem may not currently have enough
                     potential for a practical software project.
                 </p>
-
             </div>
         `;
-
     }
 
-
-    const firstOpportunity =
-        analysis.project_opportunities[0];
-
+    const firstOpportunity = opportunities[0];
 
     return `
         <div class="opportunity-box">
@@ -129,43 +91,45 @@ function createOpportunitySection(analysis) {
             </span>
 
             <h4>
-                ${firstOpportunity.title}
+                ${escapeHTML(firstOpportunity.title)}
             </h4>
 
             <p>
-                ${firstOpportunity.description}
+                ${escapeHTML(firstOpportunity.description)}
             </p>
 
             <div class="opportunity-footer">
 
                 <span class="opportunity-count">
-                    ${analysis.project_opportunities.length}
-                    ${analysis.project_opportunities.length === 1
-                     ? "project opportunity"
-                        : "project opportunities"}
+                    ${opportunities.length}
+                    ${opportunities.length === 1
+                        ? "project idea"
+                        : "project ideas"}
                     identified
                 </span>
 
                 <a
-                    href="/opportunity"
+                    href="/opportunity?problem_id=${encodeURIComponent(problemId)}"
                     class="primary-btn"
                 >
-                    View Opportunities →
+                    Idea of Project →
                 </a>
 
             </div>
 
         </div>
     `;
-
 }
 
 
-// ------------------------------------
-// CREATE PROBLEM CARD
-// ------------------------------------
+// ================================================
+// CREATE ANALYSIS CARD
+// ================================================
 
-function createAnalysisCard(problem, index) {
+function createAnalysisCard(result, index) {
+
+    const analysis = result.analysis || {};
+    const problem = result.problem || "Problem description unavailable";
 
     return `
         <article class="analysis-card">
@@ -177,7 +141,7 @@ function createAnalysisCard(problem, index) {
                 </span>
 
                 <h3>
-                    ${problem}
+                    ${escapeHTML(problem)}
                 </h3>
 
             </div>
@@ -188,57 +152,28 @@ function createAnalysisCard(problem, index) {
             <div class="assessment-grid">
 
                 <div class="assessment-card">
-                    <span class="card-label">
-                        RELEVANCE
-                    </span>
-
-                    <strong>
-                        ${dummyAnalysis.relevance}
-                    </strong>
+                    <span class="card-label">RELEVANCE</span>
+                    <strong>${escapeHTML(analysis.relevance)}</strong>
                 </div>
 
-
                 <div class="assessment-card">
-                    <span class="card-label">
-                        FREQUENCY
-                    </span>
-
-                    <strong>
-                        ${dummyAnalysis.frequency}
-                    </strong>
+                    <span class="card-label">FREQUENCY</span>
+                    <strong>${escapeHTML(analysis.frequency)}</strong>
                 </div>
 
-
                 <div class="assessment-card">
-                    <span class="card-label">
-                        IMPACT
-                    </span>
-
-                    <strong>
-                        ${dummyAnalysis.impact}
-                    </strong>
+                    <span class="card-label">IMPACT</span>
+                    <strong>${escapeHTML(analysis.impact)}</strong>
                 </div>
 
-
                 <div class="assessment-card">
-                    <span class="card-label">
-                        SOFTWARE FEASIBILITY
-                    </span>
-
-                    <strong>
-                        ${dummyAnalysis.software_feasibility}
-                    </strong>
+                    <span class="card-label">SOFTWARE FEASIBILITY</span>
+                    <strong>${escapeHTML(analysis.software_feasibility)}</strong>
                 </div>
 
-
                 <div class="assessment-card">
-                    <span class="card-label">
-                        PROJECT POTENTIAL
-                    </span>
-
-                    <strong>
-                        ${dummyAnalysis.project_potential}
-                    </strong>
+                    <span class="card-label">PROJECT POTENTIAL</span>
+                    <strong>${escapeHTML(analysis.project_potential)}</strong>
                 </div>
 
             </div>
@@ -255,7 +190,7 @@ function createAnalysisCard(problem, index) {
                     </span>
 
                     <p>
-                        ${dummyAnalysis.problem_summary}
+                        ${escapeHTML(analysis.problem_summary)}
                     </p>
 
                 </div>
@@ -268,9 +203,7 @@ function createAnalysisCard(problem, index) {
                     </span>
 
                     <div class="tag-list">
-                        ${createTags(
-                            dummyAnalysis.affected_users
-                        )}
+                        ${createTags(analysis.affected_users)}
                     </div>
 
                 </div>
@@ -283,9 +216,7 @@ function createAnalysisCard(problem, index) {
                     </span>
 
                     <ul>
-                        ${createList(
-                            dummyAnalysis.possible_causes
-                        )}
+                        ${createList(analysis.possible_causes)}
                     </ul>
 
                 </div>
@@ -298,9 +229,7 @@ function createAnalysisCard(problem, index) {
                     </span>
 
                     <ul>
-                        ${createList(
-                            dummyAnalysis.possible_solutions
-                        )}
+                        ${createList(analysis.possible_solutions)}
                     </ul>
 
                 </div>
@@ -308,38 +237,45 @@ function createAnalysisCard(problem, index) {
             </div>
 
 
-            <!-- PROJECT OPPORTUNITY -->
+            <!-- PROJECT IDEAS -->
 
-            ${createOpportunitySection(dummyAnalysis)}
+            ${createOpportunitySection(analysis, result.problem_id)}
 
         </article>
     `;
-
 }
 
 
-// ------------------------------------
+// ================================================
 // RENDER ANALYSIS
-// ------------------------------------
+// ================================================
 
 function renderAnalysis() {
 
-    analysisResults.innerHTML = "";
+    if (!analysisResultsContainer) {
+        console.warn("analysis-results container not found.");
+        return;
+    }
 
+    analysisResultsContainer.innerHTML = "";
 
-    if (selectedProblems.length === 0) {
+    if (!Array.isArray(analysisData) || analysisData.length === 0) {
 
-        analysisResults.innerHTML = `
+        analysisResultsContainer.innerHTML = `
             <div class="no-opportunity">
 
                 <strong>
-                    No problems selected.
+                    No analysis results found.
                 </strong>
 
                 <p>
-                    Go back to the Problem Journal and
-                    select at least one problem.
+                    Go back to the Problem Journal and analyze
+                    at least one problem.
                 </p>
+
+                <a href="/problems" class="primary-btn">
+                    Back to Problem Journal
+                </a>
 
             </div>
         `;
@@ -347,19 +283,21 @@ function renderAnalysis() {
         return;
     }
 
+    analysisData.forEach((result, index) => {
 
-    selectedProblems.forEach((problem, index) => {
+        if (!result.analysis) {
+            return;
+        }
 
-        analysisResults.innerHTML +=
-            createAnalysisCard(problem, index);
+        analysisResultsContainer.innerHTML +=
+            createAnalysisCard(result, index);
 
     });
-
 }
 
 
-// ------------------------------------
-// START
-// ------------------------------------
+// ================================================
+// START PAGE
+// ================================================
 
 renderAnalysis();

@@ -3,113 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PROJECT PILOT — Project Opportunities</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/opportunity.css') }}">
+    <meta name="theme-color" content="#dbe4ff">
+    <title>PROJECT PILOT — Project Ideas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/opportunity.css') }}">
 </head>
+<body class="opportunity-page">
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="logo" href="{{ url_for('home') }}" aria-label="Project Pilot home">
+                <span class="logo-mark" aria-hidden="true">🚀</span>
+                <span class="logo-project">PROJECT</span>
+                <span class="logo-pilot">PILOT</span>
+            </a>
 
-<body>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('home') }}#about">About</a>
+                <a href="{{ url_for('home') }}#how-it-works">How it Works</a>
+                <a href="{{ url_for('home') }}#resources">Resources</a>
+            </div>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-
-        <a href="/" class="logo">
-            PROJECT <span>PILOT</span>
-        </a>
-
-        <a href="/analyze" class="back-link">
-            ← Analysis
-        </a>
-
+            <div class="navbar-actions">
+                <a class="journal-link" href="{{ url_for('analyze') }}">AI Analysis</a>
+            </div>
+        </nav>
     </header>
 
-
-    <main class="opportunity-container">
-
-        <!-- PAGE HEADER -->
-        <section class="page-header">
-
-            <p class="eyebrow">
-                PROJECT OPPORTUNITIES
-            </p>
-
-            <h1>
-                Turn the problem into a project.
-            </h1>
-
-            <p>
-                Explore software project opportunities inspired by
-                the problem you discovered.
-            </p>
-
+    <main class="opportunity-main">
+        <section class="opportunity-hero">
+            <div class="opportunity-hero-inner">
+                <div class="opportunity-copy">
+                    <p class="eyebrow"><span></span> Project ideas</p>
+                    <h1>Turn the problem<br>into a project.</h1>
+                    <p>Explore software project ideas inspired by the problem you discovered.</p>
+                </div>
+                <div class="hero-badge">
+                    <span>AI insight</span>
+                    <strong id="opportunity-count">AI-generated ideas</strong>
+                </div>
+            </div>
         </section>
 
-
-        <!-- SOURCE PROBLEM -->
-        <section class="problem-section">
-
-            <div class="section-label">
-
-                <span>01</span>
-
-                <div>
-                    <h2>Problem discovered</h2>
-
-                    <p>
-                        The problem that inspired these opportunities.
-                    </p>
+        <section class="opportunity-shell">
+            <section class="problem-section panel-block">
+                <div class="section-label">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h2>Problem discovered</h2>
+                        <p>The problem that inspired these ideas.</p>
+                    </div>
                 </div>
 
-            </div>
+                <div id="source-problem" class="problem-card"></div>
+            </section>
 
-
-            <div id="source-problem" class="problem-card">
-            </div>
-
-        </section>
-
-
-        <!-- PROJECT OPPORTUNITIES -->
-        <section class="projects-section">
-
-            <div class="section-label">
-
-                <span>02</span>
-
-                <div>
-
-                    <h2 id="projects-heading">
-                        Project opportunities
-                    </h2>
-
-                    <p>
-                        Possible software projects based on this problem.
-                    </p>
-
+            <section class="projects-section panel-block">
+                <div class="section-label">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h2 id="projects-heading">Project ideas</h2>
+                        <p>Possible software project ideas based on this problem.</p>
+                    </div>
                 </div>
 
-            </div>
-
-
-            <!-- PROJECT LIST -->
-            <div id="project-list" class="project-list">
-            </div>
-
-
-            <!-- PROJECT DETAILS -->
-            <div id="project-details"
-                 class="project-details hidden">
-            </div>
-
+                <div class="project-layout">
+                    <div id="project-list" class="project-list"></div>
+                    <div id="project-details" class="project-details hidden"></div>
+                </div>
+            </section>
         </section>
-
     </main>
 
-
-    <script src="{{ url_for('static', filename='js/opportunity.js') }}">
-    </script>
-
+    <script src="{{ url_for('static', filename='js/opportunity.js') }}"></script>
 </body>
 </html>

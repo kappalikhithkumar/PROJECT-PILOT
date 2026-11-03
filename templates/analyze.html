@@ -1,93 +1,121 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#dbe4ff">
 
     <title>PROJECT PILOT — AI Analysis</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/analyze.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/analyze.css">
 </head>
 
-<body>
+<body class="analysis-page">
 
-    <header class="navbar">
+<header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
 
-        <a href="/" class="logo">
-            PROJECT <span>PILOT</span>
+        <a class="logo" href="/" aria-label="Project Pilot home">
+            <span class="logo-mark" aria-hidden="true">🚀</span>
+            <span class="logo-project">PROJECT</span>
+            <span class="logo-pilot">PILOT</span>
         </a>
 
-        <a href="/problems" class="back-link">
-            ← Problem Journal
-        </a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#about">About</a>
+            <a href="/#how-it-works">How it Works</a>
+            <a href="/#resources">Resources</a>
+        </div>
 
-    </header>
+        <div class="navbar-actions">
+            <a class="journal-link" href="/problems">Problem Journal</a>
+            <span class="user-avatar" aria-hidden="true">G</span>
+            <span class="user-label">Guest</span>
+        </div>
 
-
-    <main class="analysis-container">
-
-        <!-- PAGE HEADER -->
-
-        <section class="analysis-header">
-
-            <p class="eyebrow">
-                AI PROBLEM ANALYSIS
-            </p>
-
-            <h1>
-                Let's understand the problems.
-            </h1>
-
-            <p>
-                PROJECT PILOT analyzes the problems you noticed
-                and looks for meaningful opportunities for
-                software solutions.
-            </p>
-
-        </section>
+    </nav>
+</header>
 
 
-        <!-- ANALYSIS RESULTS -->
+<main class="analysis-main">
 
-        <section class="analysis-section">
+    <section class="analysis-hero">
 
-            <div class="section-label">
+        <div class="analysis-hero-panel">
 
-                <span>01</span>
+            <div class="analysis-copy">
 
-                <div>
+                <p class="eyebrow">
+                    <span></span> AI PROBLEM ANALYSIS
+                </p>
 
-                    <h2>
-                        What PROJECT PILOT found
-                    </h2>
+                <h1>
+                    Let's understand<br>
+                    <span>the problem.</span>
+                </h1>
 
-                    <p>
-                        Analysis of your selected problems.
-                    </p>
+                <p class="lead">
+                    PROJECT PILOT analyzes the issues you noticed
+                    and turns them into meaningful software project ideas.
+                </p>
 
+                <ul class="analysis-benefits">
+
+                    <li>
+                        <span class="benefit-icon">⌕</span>
+                        <span><strong>Analyze real</strong><br>world problems</span>
+                    </li>
+
+                    <li>
+                        <span class="benefit-icon">◈</span>
+                        <span><strong>Find meaningful</strong><br>project ideas</span>
+                    </li>
+
+                    <li>
+                        <span class="benefit-icon">💡</span>
+                        <span><strong>Get AI-powered</strong><br>project suggestions</span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="analysis-visual" aria-label="Problem analysis illustration">
+
+                <div class="visual-glow"></div>
+
+                <div class="floating-card">
+                    <span>AI Analysis</span>
+                    <strong>Problem insights</strong>
                 </div>
 
             </div>
 
+        </div>
 
-            <!-- JavaScript will create
-                 problem analysis cards here -->
-
-            <div id="analysis-results">
-
-            </div>
-
-        </section>
-
-    </main>
+    </section>
 
 
-    <script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+    <!-- REAL AI ANALYSIS WILL BE RENDERED HERE -->
+
+    <div class="analysis-content-wrap">
+
+        <div id="analysis-results"></div>
+
+    </div>
+
+</main>
+
+
+<script src="/static/js/user.js"></script>
+<script src="/static/js/analyze.js"></script>
 
 </body>
-
 </html>
